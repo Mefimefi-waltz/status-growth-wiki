@@ -9198,7 +9198,7 @@
 <tr><td>Seeker Shot (追尾)</td><td>─</td><td>3</td><td><strong>6</strong></td><td>エンダーパール</td></tr>
 <tr><td>Autoloader (自動装填)</td><td>─</td><td>3</td><td><strong>5</strong></td><td>レッドストーン</td></tr>
 <tr><td>Siege Bolt (攻城弾)</td><td>─</td><td>3</td><td><strong>6</strong></td><td>火薬</td></tr>
-<tr><td>Deadeye (精密狙撃)</td><td>─</td><td>3</td><td><strong>10</strong></td><td>ネザークォーツ</td></tr>
+<tr><td>Deadeye (精密狙撃)</td><td>─</td><td>3</td><td><strong>21</strong></td><td>ネザークォーツ</td></tr>
 <tr><td>Armor Breaker (徹甲弾)</td><td>─</td><td>3</td><td><strong>8</strong></td><td>ネザライトの欠片</td></tr>
 </tbody>
 </table>
@@ -9294,7 +9294,7 @@
 <tbody>
 <tr><td><strong>Autoloader (自動装填)</strong></td><td>V</td><td>撃った直後に <strong>自動で再装填</strong>する (矢は普通に消費)。手で装填した 1 発 + 自動装填 <strong>Lv 回</strong> = <strong>Lv+1 発</strong>まで連射できる (= 弾倉)</td></tr>
 <tr><td><strong>Siege Bolt (攻城弾)</strong></td><td>VI</td><td>着弾点で炸裂。半径 <code>1.5 + 0.5×Lv</code> m、中心 <code>3 + 2×Lv</code> ダメージ (縁で半分)。<strong>地形は壊さない</strong>。射手以外は味方 (他のプレイヤー・ペット・村人) も巻き込む</td></tr>
-<tr><td><strong>Deadeye (精密狙撃)</strong></td><td>X</td><td>飛距離 10m ごとに <strong>+5%/Lv</strong>。50m で頭打ち (Lv10・50m でおよそ 3.5 倍)</td></tr>
+<tr><td><strong>Deadeye (精密狙撃)</strong></td><td>XXI</td><td>飛距離 10m ごとに <strong>+5%/Lv</strong>。50m で頭打ち (50m で Lv10 は 3.5 倍、Lv21 は 6.25 倍)。倍になるのは矢の素の威力です</td></tr>
 <tr><td><strong>Armor Breaker (徹甲弾)</strong></td><td>VIII</td><td>相手の防具の有効度を <strong>-12.5%/Lv</strong>。Lv8 で防具を完全に無視する</td></tr>
 <tr><td><strong>Bottomless Quiver (無尽箙)</strong></td><td>I</td><td><strong>普通の矢を消費しない</strong> (効能付きの矢・光の矢・花火は減る)。バニラに存在しないクロスボウ版の Infinity</td></tr>
 </tbody>
@@ -9303,7 +9303,7 @@
 <ul>
   <li>クロスボウの弱点は「1 発撃つと長い装填が挟まる」ことに尽きます。<strong>Autoloader</strong> はそこを直接埋めます。</li>
   <li><strong>Bottomless Quiver</strong> はバニラだと弓の特権 (Infinity) です。クロスボウに無い理由が バランス上の必然というより単に用意されていないだけなので、こちらに寄せました。</li>
-  <li><strong>Deadeye</strong> の上限 X は 8 種の中で最も高く設定してあります。狙撃という遊び方に はっきり報いるためで、そのぶん近距離では何も乗りません。</li>
+  <li><strong>Deadeye</strong> の上限 XXI は 8 種の中で最も高く設定してあります。狙撃という遊び方に はっきり報いるためで、そのぶん近距離では何も乗りません。</li>
   <li><strong>Siege Bolt が地形を壊さない</strong>のは、拠点の中で使うと自分の家が消し飛び、 ホードの結界ブロックまで巻き込むためです。</li>
 </ul>
 <blockquote><p><strong>Mod の弓もエンチャントできます。</strong> これらにも Power などバニラの弓エンチャントが乗ります。</p></blockquote>
@@ -10901,7 +10901,7 @@
 </tbody>
 </table>
 <h3 id="Lv-と数字">Lv と数字</h3>
-<p>攻撃力は <strong>頭の Lv</strong> で決まります (柄と柄頭の Lv は、その部位の属性の強さと耐久に効きます)。 伸びは Lv の平方根なので、Lv が 4 倍になると伸びは 2 倍です。下の表は、頭の部位ごとの差 (-1.0〜+0.5) を入れる前の、表示の攻撃力です。</p>
+<p>攻撃力は <strong>頭の Lv</strong> で決まります (柄と柄頭の Lv は、その部位の属性の強さと耐久に効きます)。 Lv 100 までの伸びは Lv の平方根なので、Lv が 4 倍になると伸びは 2 倍です。 <strong>Lv 100 より上は、それに加えて 5 Lv ごとに +1.0</strong> (斧・槌などは形ごとの倍率を掛けた値) ずつ伸びます。魔法の威力は 5 Lv ごとに +0.8 です。下の表は、頭の部位ごとの差 (-1.0〜+0.5) を入れる前の、表示の攻撃力です。</p>
 <table>
 <thead><tr><th>頭の Lv</th><th>属性の段</th><th>剣</th><th>斧</th><th>槍</th><th>槌</th><th>杖</th><th>魔法の威力</th><th>耐久の倍率</th></tr></thead>
 <tbody>
@@ -10915,14 +10915,18 @@
 <tr><td>50</td><td>4</td><td>10.4</td><td>13.3</td><td>10.0</td><td>13.3</td><td>3.9</td><td>9.2</td><td>×3.0</td></tr>
 <tr><td>60</td><td>4</td><td>11.0</td><td>14.0</td><td>10.6</td><td>14.1</td><td>4.1</td><td>9.7</td><td>×3.4</td></tr>
 <tr><td>100</td><td>5</td><td>13.0</td><td>16.4</td><td>12.5</td><td>16.7</td><td>4.7</td><td>11.5</td><td>×5.0</td></tr>
-<tr><td>150</td><td>5</td><td>15.0</td><td>18.7</td><td>14.5</td><td>19.3</td><td>5.3</td><td>13.3</td><td>×7.0</td></tr>
-<tr><td>200</td><td>5</td><td>16.7</td><td>20.6</td><td>16.1</td><td>21.5</td><td>5.8</td><td>14.8</td><td>×9.0</td></tr>
+<tr><td>150</td><td>5</td><td>25.0</td><td>30.2</td><td>24.0</td><td>32.3</td><td>8.3</td><td>21.3</td><td>×7.0</td></tr>
+<tr><td>200</td><td>5</td><td>36.7</td><td>43.6</td><td>35.1</td><td>47.5</td><td>11.8</td><td>30.8</td><td>×9.0</td></tr>
+<tr><td>250</td><td>5</td><td>48.2</td><td>56.9</td><td>46.0</td><td>62.5</td><td>15.3</td><td>40.1</td><td>×11.0</td></tr>
+<tr><td>300</td><td>5</td><td>59.6</td><td>69.9</td><td>56.8</td><td>77.3</td><td>18.7</td><td>49.4</td><td>×13.0</td></tr>
+<tr><td>400</td><td>5</td><td>82.0</td><td>95.7</td><td>78.1</td><td>106.4</td><td>25.4</td><td>67.5</td><td>×17.0</td></tr>
+<tr><td>600</td><td>5</td><td>126.0</td><td>146.4</td><td>119.9</td><td>163.7</td><td>38.6</td><td>103.1</td><td>×25.0</td></tr>
 </tbody>
 </table>
 <ul>
   <li><strong>属性の段</strong>: Lv 1〜9 = 1 段、10〜24 = 2 段、25〜49 = 3 段、50〜99 = 4 段、100 以上 = 5 段。</li>
   <li><strong>耐久</strong> = 3 つの部位の耐久を、それぞれ自分の Lv の倍率で伸ばして足した値です。</li>
-  <li>剣の目安: Lv.10 が鉄〜ダイヤ、Lv.30 がネザライト、Lv.60 がガイア、Lv.100 が極界鋼のあたりです。</li>
+  <li>剣の目安: Lv.10 が鉄〜ダイヤ、Lv.30 がネザライト、Lv.60 がガイア、Lv.100 が極界鋼のあたりです。Lv.250 で、Sharpness XVI のネザライトの剣と並びます。</li>
   <li>武器の名前の色 (レア度) は、3 つの部位のいちばん高い Lv で決まります (10 から黄、30 から水色、60 から紫)。</li>
 </ul>
 <h3 id="部位の一覧">部位の一覧</h3>
