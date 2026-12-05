@@ -1023,6 +1023,7 @@
       <ul>
         <li><a href="#要求量の刻み">要求量の刻み</a></li>
         <li><a href="#対象エンチャントと触媒">対象エンチャントと触媒</a></li>
+        <li><a href="#祭壇で上げた段のダメージ">祭壇で上げた段のダメージ</a></li>
         <li><a href="#金床はバニラの上限までしか足せない">🔒 金床はバニラの上限までしか足せない</a></li>
         <li><a href="#上限突破レベルは-自然には-出てこない">🚫 上限突破レベルは「自然には」出てこない</a></li>
       </ul>
@@ -9208,6 +9209,21 @@
   <li><strong>Multishot / Quick Charge / Infinity / Silk Touch / Mending は対象外。</strong> レベルという概念が効かないためです。 クロスボウの手数は代わりに <a href="#弓-クロスボウ専用エンチャント-8種">Autoloader</a> で伸ばします。</li>
   <li><strong>辺境エンチャント 9 種も対象外。</strong> Lv III はボスドロップのトロフィー限定、という設計を守るためです。</li>
 </ul>
+<h3 id="祭壇で上げた段のダメージ">祭壇で上げた段のダメージ</h3>
+<p>Sharpness・Smite・Bane of Arthropods は、<strong>祭壇で上げた段だけ、1 段の伸びが大きくなります</strong>。 書や台で届く Lv までは、バニラと同じ値です。</p>
+<table>
+<thead><tr><th>エンチャント</th><th>ここまではバニラと同じ</th><th>その上の 1 段</th><th>上乗せの例</th></tr></thead>
+<tbody>
+<tr><td>Sharpness (鋭利)</td><td>VII (+4.0)</td><td><strong>+4.0</strong></td><td>X で +16 / XIII で +28 / XVI で +40 / XXV で +76</td></tr>
+<tr><td>Smite (聖なる力)</td><td>V (+12.5)</td><td><strong>+6.0</strong></td><td>X で +42.5 / XVI で +78.5 / XXIII で +120.5 (アンデッドにだけ)</td></tr>
+<tr><td>Bane of Arthropods (虫殺し)</td><td>V (+12.5)</td><td><strong>+6.0</strong></td><td>X で +42.5 / XVI で +78.5 / XXIII で +120.5 (虫にだけ)</td></tr>
+</tbody>
+</table>
+<ul>
+  <li>バニラの式のままだと Sharpness は 1 段 +0.5 で、XXV まで上げても +13 にしかなりません。</li>
+  <li>上乗せは、クリティカルの 1.5 倍には掛かりません (バニラと同じ)。</li>
+  <li>Power・Impaling・Density の式はバニラのままです。</li>
+</ul>
 <h3 id="金床はバニラの上限までしか足せない">🔒 金床はバニラの上限までしか足せない</h3>
 <p>バニラの金床は <strong>同じレベルの物を 2 つ並べると 1 段上がります</strong>。 何もしなければ <strong>Unbreaking III + III = IV</strong> が金床だけで通り、祭壇も圧縮ブロックも要らなくなります。</p>
 <p>そこで金床の出来上がりを <strong><code>max(バニラの上限, 素材が既に持っている最高レベル)</code></strong> まで 引き下げています。</p>
@@ -12664,6 +12680,7 @@
 <tr><td><code>/sgench &lt;エンチャント&gt; &lt;Lv 1〜5&gt; [ダメージ 0.1〜200]</code></td><td>どこでも</td><td>16 ブロック以内で一番近い生き物に辺境エンチャントの効果を 1 回かけ、前後の HP などを表示 (既定ダメージ 8.0)。<a href="#op">詳細</a></td></tr>
 <tr><td><code>/sgenchspread &lt;Lv 1〜5&gt;</code></td><td>どこでも</td><td>一番近い生き物を起点に、腐朽感染の伝染だけを起こす</td></tr>
 <tr><td><code>/sgenchanvil &lt;エンチャント&gt; &lt;元の Lv 0〜30&gt; &lt;足す Lv 0〜30&gt;</code></td><td>どこでも</td><td>金床の合成結果と上限判定を計算して表示</td></tr>
+<tr><td><code>/sgenchdamage &lt;エンチャント&gt; &lt;Lv 1〜255&gt; [pig または zombie または spider または arrow]</code></td><td>どこでも</td><td>その Lv のエンチャントが足すダメージを表示 (相手を選べる。arrow は矢が当たった時の、矢の素の威力への上乗せ)</td></tr>
 <tr><td><code>/sgenchsteps &lt;エンチャント&gt;</code></td><td>どこでも</td><td>限界突破の各段の要求 (触媒と個数・ラピス・経験値) を一覧</td></tr>
 <tr><td><code>/sgbigmotor &lt;x y z&gt;</code></td><td>どこでも</td><td>その座標に枯れ木剤ビッグモーターを撒き、枯らしたブロック数を表示</td></tr>
 <tr><td><code>/dungeon verify</code></td><td>本人</td><td>いまいるダンジョンを全部建て、導線を検査</td></tr>
