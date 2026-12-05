@@ -1977,6 +1977,8 @@
 <tr><td><code>enemy_scaling_enabled</code></td><td>true</td><td>距離による敵の強化</td></tr>
 <tr><td><code>dual_wield_enabled</code></td><td>true</td><td>二刀流 (左クリックの左右交互・右クリックの防御) と両手武器の構え・減速</td></tr>
 <tr><td><code>enemy_scaling_multiplier</code></td><td>1.0</td><td>敵強化の倍率 (0〜10)</td></tr>
+<tr><td><code>boss_health_multiplier</code></td><td>3.0</td><td>Mod のボス (ボスバーの出る 17 体と裂界の巨神) の体力の倍率 (0.1〜100)。1.0 で倍率なし。巨獣種には掛からない</td></tr>
+<tr><td><code>vanilla_boss_health_multiplier</code></td><td>3.0</td><td>ウィザーとエンダードラゴンの体力の倍率 (0.1〜100)。1.0 でバニラの体力</td></tr>
 <tr><td><code>coin_drop_multiplier</code></td><td>1.0</td><td>コインドロップの倍率 (0〜10)</td></tr>
 <tr><td><code>hunting_fatigue_enabled</code></td><td>true</td><td><a href="#hunting-fatigue">狩場の疲弊</a> (同じ場所で狩り続けるとコインが出にくくなる)</td></tr>
 <tr><td><code>hunting_fatigue_start_kills</code></td><td>150</td><td>1 チャンクで何体ぶん溜まるとコインが渋り始めるか</td></tr>
@@ -3677,6 +3679,8 @@
   <li><strong>名札 <code>[Lv.N]</code></strong>: N = 1 + ⌊上乗せ × 10⌋ (オーバーワールドは 100 ブロックごとに +1)。色は Lv10 未満 緑 / 30 未満 黄 / 50 未満 赤 / それ以上 紫。ホードの Mob・ミミック・もともと名前の付いた個体には名札が付きません (強化はされます)</li>
   <li><strong>対象外</strong>: 迷宮ディメンション (迷宮の中の座標では数えず、D.Lv を使う ─ 門の場所の距離は D.Lv に入っています。<a href="#mega-dungeons">深度スケーリングと D.Lv</a>) / コイン蓄財者 / 辺境ボス / 虚無を喰む者 / Rift Colossus (それぞれ独自の倍率)</li>
   <li><strong>ウィザーとエンダードラゴン</strong>は距離ではなく、ボスごとの進行レベルで強くなります (ウィザー +20%/Lv、ドラゴン +25%/Lv。<code>[Lv.N] Wither</code> のように名前が付く)</li>
+  <li><strong>ボスの体力の倍率</strong>: ボス (ボスバーの出る Mod のボス 17 体と裂界の巨神) の体力は、設定 <code>boss_health_multiplier</code> (既定 3.0) を掛けた値です。 ウィザーとエンダードラゴンは別の設定 <code>vanilla_boss_health_multiplier</code> (既定 3.0) で、Lv 1 のウィザーは 900、エンダードラゴンは 600。 どちらも 1.0 にすると倍率なしに戻ります。設定を変えると、既にいるボスも次に読み込まれた時に体力の割合を保って切り替わります。巨獣種には掛かりません</li>
+  <li><strong>最大体力に上限はありません</strong> (バニラは 1,024 まで)。遠くの敵やボスは、式どおりの体力をそのまま持ちます</li>
   <li><strong>全敵共通のコイン</strong>: プレイヤーが倒した敵対Mobは、各モブのドロップ表とは別に、名札の Lv に応じた確率で Status Coin を落とします (原点付近で 20%)。以下の各モブのドロップ表はこの分を含みません → <a href="#status-coin">Status Coin</a></li>
 </ul>
 <h3 id="frontier-wildlife">🐾 辺境の野生 (Frontier Wildlife)</h3>
@@ -4468,7 +4472,7 @@
 <table>
 <thead><tr><th>パラメータ</th><th>値</th></tr></thead>
 <tbody>
-<tr><td><strong>HP</strong></td><td>400 (ハート200個) ※レベルあたり+15%</td></tr>
+<tr><td><strong>HP</strong></td><td>1,200 (ハート600個) ※レベルあたり+15%</td></tr>
 <tr><td><strong>攻撃力</strong></td><td>18 (基礎) ※レベルあたり+15% / Body Slam 25.2 / Swallow 即死</td></tr>
 <tr><td><strong>移動速度</strong></td><td>0.0 (固定)</td></tr>
 <tr><td><strong>防御力</strong></td><td>14</td></tr>
@@ -4617,7 +4621,7 @@
 <table>
 <thead><tr><th>パラメータ</th><th>値</th></tr></thead>
 <tbody>
-<tr><td><strong>HP</strong></td><td>600 (ハート300個)</td></tr>
+<tr><td><strong>HP</strong></td><td>1,800 (ハート900個)</td></tr>
 <tr><td><strong>攻撃力</strong></td><td>22 (体当たり)</td></tr>
 <tr><td><strong>水中移動速度</strong></td><td>1.6 (プレイヤーを抜き去る速度)</td></tr>
 <tr><td><strong>防御力</strong></td><td>12</td></tr>
@@ -4744,7 +4748,7 @@
 <table>
 <thead><tr><th>パラメータ</th><th>値</th></tr></thead>
 <tbody>
-<tr><td><strong>HP</strong></td><td>200 (ハート100個)</td></tr>
+<tr><td><strong>HP</strong></td><td>600 (ハート300個)</td></tr>
 <tr><td><strong>攻撃力</strong></td><td>14 (通常・薙ぎ払い) / 21 (突進 ×1.5) / 16.8 (跳び斬り ×1.2)</td></tr>
 <tr><td><strong>移動速度</strong></td><td>0.28 (段階 2 で 0.33)</td></tr>
 <tr><td><strong>防御力</strong></td><td>10</td></tr>
@@ -4808,7 +4812,7 @@
 <table>
 <thead><tr><th>パラメータ</th><th>値</th></tr></thead>
 <tbody>
-<tr><td><strong>HP</strong></td><td>320 (ハート160個)</td></tr>
+<tr><td><strong>HP</strong></td><td>960 (ハート480個)</td></tr>
 <tr><td><strong>攻撃力</strong></td><td>14 (基礎) / 19.6 (チャージ ×1.4) / 15.4 (尻尾 ×1.1)</td></tr>
 <tr><td><strong>移動速度</strong></td><td>0.18 (鈍重なボス)</td></tr>
 <tr><td><strong>防御力</strong></td><td>14</td></tr>
@@ -5436,9 +5440,9 @@
 <table>
 <thead><tr><th>祭壇</th><th>要求素材</th><th>主な入手経路</th><th>ボス</th><th>HP / 攻撃パターン</th></tr></thead>
 <tbody>
-<tr><td>嵐王の祭壇</td><td>エアロライトの欠片 ×16</td><td>浮遊島内部の Aerolite Ore (1〜2 個/個)、Sky Reaver 30%</td><td><strong>嵐王テンペスト</strong></td><td>420 / 嵐の弾連射・竜巻 (引き寄せ→吹き飛ばし)・予告落雷・急降下 (地面すれすれの突進)</td></tr>
-<tr><td>深淵の祭壇</td><td>深淵の真珠 ×16</td><td>海底の Abyssal Pearl Ore、Abyss Lurker 30%</td><td><strong>深淵の番人</strong></td><td>480 / 深淵の弾弾幕・渦 (引き寄せ+酸素剥奪)・殻の突進叩きつけ</td></tr>
-<tr><td>岩帝の祭壇</td><td>閃電岩の欠片 ×16</td><td>高所の Fulgurite Ore、Crag Troll 30%</td><td><strong>岩帝クラグ</strong></td><td>560 / 全周地割れ (段階 2 から余震が続く)・直線突進 (壁激突で自壊し、その場で 4 秒の隙)・3 箇所同時落雷 (段階 3 は 5 箇所)</td></tr>
+<tr><td>嵐王の祭壇</td><td>エアロライトの欠片 ×16</td><td>浮遊島内部の Aerolite Ore (1〜2 個/個)、Sky Reaver 30%</td><td><strong>嵐王テンペスト</strong></td><td>1,260 / 嵐の弾連射・竜巻 (引き寄せ→吹き飛ばし)・予告落雷・急降下 (地面すれすれの突進)</td></tr>
+<tr><td>深淵の祭壇</td><td>深淵の真珠 ×16</td><td>海底の Abyssal Pearl Ore、Abyss Lurker 30%</td><td><strong>深淵の番人</strong></td><td>1,440 / 深淵の弾弾幕・渦 (引き寄せ+酸素剥奪)・殻の突進叩きつけ</td></tr>
+<tr><td>岩帝の祭壇</td><td>閃電岩の欠片 ×16</td><td>高所の Fulgurite Ore、Crag Troll 30%</td><td><strong>岩帝クラグ</strong></td><td>1,680 / 全周地割れ (段階 2 から余震が続く)・直線突進 (壁激突で自壊し、その場で 4 秒の隙)・3 箇所同時落雷 (段階 3 は 5 箇所)</td></tr>
 </tbody>
 </table>
 <p>3 体とも (ネザー・エンドの 6 体も)、技を<strong>決まった順</strong>で出し、1 巡の終わりに<strong>隙</strong> (受けるダメージ 1.5 倍) を見せます。段階ごとの順と隙の長さは<a href="#boss-turns">ボスの行動の型</a>。</p>
@@ -5454,7 +5458,9 @@
   <li>ノックバック完全無効、落下・窒息・埋没・溺れ・圧死・奈落のダメージ無効</li>
   <li><strong>敵対モブからのダメージは受けない</strong> (飛行モブの流れ弾で敵対しない)。標的はプレイヤーだけ</li>
   <li><strong>技は決まった順で出し、1 巡の終わりに隙を見せる</strong> (<a href="#boss-turns">ボスの行動の型</a>)。隙の間は受けるダメージ 1.5 倍</li>
-  <li><strong>原点からの距離で強くなる</strong>: 体力 ×(1 + 距離/3000、最大 4 倍)、攻撃 ×(1 + 距離/8000、最大 2 倍)</li>
+  <li><strong>原点からの距離で強くなる</strong>: 体力 ×(1 + 距離/3000、最大 4 倍)、攻撃 ×(1 + 距離/8000、最大 2 倍)。例: 6,000 ブロックの燦光の君主は 2,340 × 3 = 7,020</li>
+  <li><strong>体力に上限はありません</strong>: バニラの最大体力の上限 (1,024) を外してあるので、距離やティアで増えた体力をそのまま持ちます (どの敵も同じ)</li>
+  <li>表の体力は設定 <code>boss_health_multiplier</code> (既定 3.0) を掛けた後の値です (<a href="#enemy-scaling">ボスの体力の倍率</a>)</li>
   <li>個別の耐性: 嵐王テンペストは落雷無効、岩帝クラグは落雷・火・溶岩無効</li>
 </ul>
 <h3 id="boss-turns">🔁 ボスの行動の型 (Boss Turns)</h3>
@@ -5644,9 +5650,9 @@
 <table>
 <thead><tr><th>祭壇</th><th>要求素材</th><th>主な入手経路</th><th>ボス</th><th>HP / 攻撃パターン</th><th>弱点</th></tr></thead>
 <tbody>
-<tr><td>熔鉄の祭壇</td><td>硫晶の欠片 ×24</td><td><code>Brimstone Ore</code> (1〜2 個/個)、Sulfur Imp 22% / Cinder Maw 16%</td><td><strong>熔鉄の大公</strong></td><td>620 / 全周噴火 (予告リングの外へ)・火球 5〜9 連射・前方叩きつけ・噴炎 (前の扇)</td><td><strong>水に触れると 1 秒ごとに 6 ダメージ</strong></td></tr>
-<tr><td>腐朽の祭壇</td><td>腐胞の塊 ×24</td><td><code>Rotspore Ore</code>、Spore Wretch 22% / Rot Drifter 16%</td><td><strong>腐朽の母胎</strong></td><td>700 / 半径 11 の毒霧 (毒III+空腹)・Spore Wretch を 3 体まで産む (段階 2・3 で 1 回ずつだけ)・触腕の薙ぎ払い・根の槍 (前へ長さ 16 の帯)</td><td><strong>火のダメージが 1.5 倍</strong></td></tr>
-<tr><td>虚無の祭壇</td><td>虚無の欠片 ×24</td><td><code>Oblivion Ore</code>、Null Shade 22% / Oblivion Wisp 16%</td><td><strong>虚無の使者</strong></td><td>660 / 背後への転移斬り・重力消失フィールド (浮遊+採掘速度低下)・虚無弾 5〜9 連射・大鎌の薙ぎ払い (前の扇、段階 2 から)</td><td><strong>重力消失の詠唱中は被ダメ 1.6 倍</strong></td></tr>
+<tr><td>熔鉄の祭壇</td><td>硫晶の欠片 ×24</td><td><code>Brimstone Ore</code> (1〜2 個/個)、Sulfur Imp 22% / Cinder Maw 16%</td><td><strong>熔鉄の大公</strong></td><td>1,860 / 全周噴火 (予告リングの外へ)・火球 5〜9 連射・前方叩きつけ・噴炎 (前の扇)</td><td><strong>水に触れると 1 秒ごとに 18 ダメージ</strong></td></tr>
+<tr><td>腐朽の祭壇</td><td>腐胞の塊 ×24</td><td><code>Rotspore Ore</code>、Spore Wretch 22% / Rot Drifter 16%</td><td><strong>腐朽の母胎</strong></td><td>2,100 / 半径 11 の毒霧 (毒III+空腹)・Spore Wretch を 3 体まで産む (段階 2・3 で 1 回ずつだけ)・触腕の薙ぎ払い・根の槍 (前へ長さ 16 の帯)</td><td><strong>火のダメージが 1.5 倍</strong></td></tr>
+<tr><td>虚無の祭壇</td><td>虚無の欠片 ×24</td><td><code>Oblivion Ore</code>、Null Shade 22% / Oblivion Wisp 16%</td><td><strong>虚無の使者</strong></td><td>1,980 / 背後への転移斬り・重力消失フィールド (浮遊+採掘速度低下)・虚無弾 5〜9 連射・大鎌の薙ぎ払い (前の扇、段階 2 から)</td><td><strong>重力消失の詠唱中は被ダメ 1.6 倍</strong></td></tr>
 </tbody>
 </table>
 <p>3 体とも「立ち位置を崩す」「消耗を強いる」といった性格の違いが攻撃パターンに出ており、 <strong>それぞれ明示的な攻略の穴</strong>を持たせてあります (上表の弱点欄)。</p>
@@ -5771,9 +5777,9 @@
 <table>
 <thead><tr><th>祭壇</th><th>要求素材</th><th>主な入手経路</th><th>ボス</th><th>HP / 攻撃パターン</th><th>攻略の穴</th></tr></thead>
 <tbody>
-<tr><td>燦光の祭壇</td><td>燦光の欠片 ×32</td><td><code>Lumen Ore</code> (1〜2 個/個)、Lumen Acolyte 18% / Glare Seraph 14%</td><td><strong>燦光の君主</strong></td><td>780 / 前方への光の帯 (確定の瞬間の向きで固定)・全周の閃光 (予告リングの外へ。段階 2 から半径 15.5 の外輪が続く)・燦光弾 5 連射 (扇の帯で予告)</td><td><strong>正面 (±60°) は 0.4 倍、背後 (約 ±107° より外) は 1.8 倍、その間の側面は等倍。</strong> 回り込み続けるのが必須。盾は正面に粒子で描かれるので向きが目で分かる。<strong>1 巡の終わりの隙の間は光盾が消える</strong> (正面の 0.4 倍が無くなり、背後の 1.8 倍は残る。そこへ隙の 1.5 倍が掛かるので「隙に背後から」が一番通る)</td></tr>
-<tr><td>影蝕の祭壇</td><td>影蝕の欠片 ×32</td><td><code>Umbrite Ore</code>、Shade Stalker 18% / Dusk Leech 14%</td><td><strong>影喰らい</strong></td><td>820 / 背後への転移斬り・半径 13 の吸命・影蝕弾 5 連射</td><td>平時は<strong>受けたダメージの 25% を吸って回復する</strong>。<strong>DEVOUR (吸命) 詠唱中 (先頭 50tick = 2.5 秒) は回復せず被ダメ 1.7 倍</strong> ─ 口が大きく開くのが合図 (輪の中に残れば吸われる危ない窓)。<strong>1 巡の終わりの隙 (1.5 倍) の間も回復しない</strong> (うずくまって動かない安全な窓)</td></tr>
-<tr><td>理律の祭壇</td><td>理律の欠片 ×32</td><td><code>Axiom Ore</code>、Axiom Sentinel 18% / Lattice Drone 14%</td><td><strong>理律の裁定者</strong></td><td>760 / 判決の柱 (印を刻んでから落ちる)・格子状の帯 (段階 2 からずらし格子が続く)・裁断 (前の扇)・再定義 (隙)</td><td><strong>投射物 (矢・トライデントなど) が一切通らない</strong> ─ 弓は無効。錬成銃は即着弾 (投射物ではない) なので当たる。加えて 1 巡の終わりの<strong>再定義 (RECALIBRATE) の間だけ被ダメ 1.5 倍</strong> (律環が大きく開く。技の 1 つではなく隙そのもの)</td></tr>
+<tr><td>燦光の祭壇</td><td>燦光の欠片 ×32</td><td><code>Lumen Ore</code> (1〜2 個/個)、Lumen Acolyte 18% / Glare Seraph 14%</td><td><strong>燦光の君主</strong></td><td>2,340 / 前方への光の帯 (確定の瞬間の向きで固定)・全周の閃光 (予告リングの外へ。段階 2 から半径 15.5 の外輪が続く)・燦光弾 5 連射 (扇の帯で予告)</td><td><strong>正面 (±60°) は 0.4 倍、背後 (約 ±107° より外) は 1.8 倍、その間の側面は等倍。</strong> 回り込み続けるのが必須。盾は正面に粒子で描かれるので向きが目で分かる。<strong>1 巡の終わりの隙の間は光盾が消える</strong> (正面の 0.4 倍が無くなり、背後の 1.8 倍は残る。そこへ隙の 1.5 倍が掛かるので「隙に背後から」が一番通る)</td></tr>
+<tr><td>影蝕の祭壇</td><td>影蝕の欠片 ×32</td><td><code>Umbrite Ore</code>、Shade Stalker 18% / Dusk Leech 14%</td><td><strong>影喰らい</strong></td><td>2,460 / 背後への転移斬り・半径 13 の吸命・影蝕弾 5 連射</td><td>平時は<strong>受けたダメージの 25% を吸って回復する</strong>。<strong>DEVOUR (吸命) 詠唱中 (先頭 50tick = 2.5 秒) は回復せず被ダメ 1.7 倍</strong> ─ 口が大きく開くのが合図 (輪の中に残れば吸われる危ない窓)。<strong>1 巡の終わりの隙 (1.5 倍) の間も回復しない</strong> (うずくまって動かない安全な窓)</td></tr>
+<tr><td>理律の祭壇</td><td>理律の欠片 ×32</td><td><code>Axiom Ore</code>、Axiom Sentinel 18% / Lattice Drone 14%</td><td><strong>理律の裁定者</strong></td><td>2,280 / 判決の柱 (印を刻んでから落ちる)・格子状の帯 (段階 2 からずらし格子が続く)・裁断 (前の扇)・再定義 (隙)</td><td><strong>投射物 (矢・トライデントなど) が一切通らない</strong> ─ 弓は無効。錬成銃は即着弾 (投射物ではない) なので当たる。加えて 1 巡の終わりの<strong>再定義 (RECALIBRATE) の間だけ被ダメ 1.5 倍</strong> (律環が大きく開く。技の 1 つではなく隙そのもの)</td></tr>
 </tbody>
 </table>
 <p>ボス撃破報酬は専用トロフィー (<code>Radiant Crown</code> / <code>Umbral Eye</code> / <code>Axiom Seal</code>) + 召喚素材 12〜24 個 + Status Coin 48〜96 枚。<strong>素材が戻ってくるので周回できます。</strong></p>
@@ -5782,7 +5788,7 @@
 <ul>
   <li><strong>燦光の君主</strong>: 閃光に<strong>外輪</strong> (段階 2 から。発動の 1 秒後に同じ中心で半径 15.5 の 2 発目)。光線の 2 連は撃ち終わると狙い直してもう 1 回。閃光の番に相手が 14 ブロックより遠ければ、代わりに燦光弾の扇を撃ちます。隙の間は光盾が消えます</li>
   <li><strong>影喰らい</strong>: 吸命はどの段階も 1 巡に 1 回です。突進の 2 連は背後へ跳び直し、影蝕弾の 2 連は狙い直します。攻め時は 2 つ ─ 吸命の詠唱 (1.7 倍。輪の中に残れば吸われる) と、1 巡の終わりの隙 (1.5 倍。うずくまって動かない)。どちらの間も吸収しません</li>
-  <li><strong>理律の裁定者</strong>: 技「<strong>裁断</strong>」(懐に入った相手を杖で薙ぐ前の扇) と「<strong>ずらし格子</strong>」(1 枚目の直後に 2.5 ブロックずらした 2 枚目)。裁断の番に相手が 7 ブロックより遠ければ、代わりに判決の柱を落とします。 <strong>再定義 (RECALIBRATE) は技でなく隙そのもの</strong>です: 部品が外へ離れて静止し、芯が剥き出しになります。<strong>この隙の間に最大体力の 3% ぶん削れなければ</strong>、組み直しに成功して最大体力の 4% を回復し、耐性 I が 6 秒付きます (叩けば防げる)</li>
+  <li><strong>理律の裁定者</strong>: 技「<strong>裁断</strong>」(懐に入った相手を杖で薙ぐ前の扇) と「<strong>ずらし格子</strong>」(1 枚目の直後に 2.5 ブロックずらした 2 枚目)。裁断の番に相手が 7 ブロックより遠ければ、代わりに判決の柱を落とします。 <strong>再定義 (RECALIBRATE) は技でなく隙そのもの</strong>です: 部品が外へ離れて静止し、芯が剥き出しになります。<strong>この隙の間に 31 ダメージ削れなければ</strong>、組み直しに成功して最大体力の 4% を回復し、耐性 I が 6 秒付きます (叩けば防げる。要る量は体力がいくら増えても 31 のまま)</li>
 </ul>
 <p>3 つの建造物には固有モブ 2 種のスポナーと箱があり、箱からも召喚素材 2〜6 個・そのバイオームの建材・灯り・コインなどが出ます (箱はミミックになりえます)。</p>
 <h4 id="錬成武器の素材として-2">錬成武器の素材として</h4>
@@ -6436,7 +6442,7 @@
   <li><strong>資材置き場</strong> (南東): 錆びた貨物コンテナ 5 個 (沈没貨物船と同じく、<strong>バールでこじ開ける</strong>)</li>
   <li>塀の中には錆びた自動人形・溶接蜘蛛・ボイラーの小鬼が湧きます (広間と宝物庫の中には湧きません)</li>
 </ul>
-<p><strong>錆母</strong> (The Rust Mother、大錆工廠のボス): 炉の南の口に根を張った錆の塊の母です。動きません (炉の口の前の床の<strong>錆母の根</strong>に固定)。 体力 1,024 (バニラの体力の上限。大錆工廠は 1,500 より遠いので、どこの錆母もこの値)・防具 14・防具強度 6。技の強さは原点から遠いほど上がります (8,000 で 2 倍が上限)。ボスバーは赤 → 黄 → 紫 (段階ごと)。</p>
+<p><strong>錆母</strong> (The Rust Mother、大錆工廠のボス): 炉の南の口に根を張った錆の塊の母です。動きません (炉の口の前の床の<strong>錆母の根</strong>に固定)。 体力 2,700 に距離の倍率が掛かります (原点から 3,000 ブロックごとに +100%、上限 4 倍 = 10,800。大錆工廠は 1,500 より遠いので 4,050 以上)・防具 14・防具強度 6。技の強さは原点から遠いほど上がります (8,000 で 2 倍が上限)。ボスバーは赤 → 黄 → 紫 (段階ごと)。</p>
 <ul>
   <li><strong>眠り</strong>: 工廠にプレイヤーが来ると (96 ブロックの中)、炉の口の前の床に半分沈んで<strong>眠っています</strong> (傷つかない・狙わない・ボスバーなし)。頭だけは見ている人を目で追います。 鋳床に掘って入っても目を覚ましません</li>
   <li><strong>目覚め</strong>: <strong>発電棟のボイラーに火を入れると</strong>、4 秒かけて床から起き上がり、咆哮します。画面に「錆母が目を覚ました」。 同時に床の <strong>錆喰いの巣穴 3 つ</strong>が光り出します。火が消えても眠りません。狙うのは広間の中の人だけです (前庭・見学通路の人は狙いません)。 <strong>広間の外 (前庭・戸口・見学通路・屋根) から撃っても傷つきません</strong>。平和では出ません (前のバージョンで建った工廠の錆母は、今までどおり広間の床に入ると炉の口から這い出します)</li>
@@ -6841,7 +6847,7 @@
 <table>
 <thead><tr><th>パラメータ</th><th>値</th></tr></thead>
 <tbody>
-<tr><td><strong>HP</strong></td><td>420 (距離スケーリングで最大 3 倍)</td></tr>
+<tr><td><strong>HP</strong></td><td>1,260 (距離スケーリングで最大 3 倍 = 3,780)</td></tr>
 <tr><td><strong>攻撃力</strong></td><td>18 (距離スケーリングで最大 1.8 倍)</td></tr>
 <tr><td><strong>移動速度</strong></td><td>0.26 / <strong>ノックバック耐性</strong> 1.0 (完全)</td></tr>
 <tr><td><strong>防御力</strong></td><td>14 / 防具強度 6</td></tr>
@@ -7209,7 +7215,7 @@
 <h4 id="the-rift-heart">🔮 裂け目の心臓 (The Rift Heart) ─ Rift のボス</h4>
 <ul>
   <li><strong>呼び方</strong>: <strong>裂け目の欠片を持ち物に入れて</strong> (減りません ─ 鍵)、<strong>共鳴の触媒を手に持って</strong>封印の祭壇を右クリック (触媒は 1 つ減る)。 触媒は研究者から買えるほか、作業台で作れます (プリズムベリー 1・プリズムダスト 4・フェーズ腱 2・ルミナスシルク 2)。何度でも挑めます。心臓がもう起きている間は呼べません</li>
-  <li>宙に浮かぶ結晶の心臓。祭壇のまわりを漂い、相手の方へ少し寄ります (5 ブロックまで)。<strong>手下は呼びません</strong>。体力 700 (距離で増える)・ボスバーあり</li>
+  <li>宙に浮かぶ結晶の心臓。祭壇のまわりを漂い、相手の方へ少し寄ります (5 ブロックまで)。<strong>手下は呼びません</strong>。体力 2,100 (距離で増える)・ボスバーあり</li>
   <li><strong>高さ</strong>: <strong>ふだんは床から 1.6 ブロックの低い所</strong> (剣が届く) にいます。6 ブロックまで昇るのは晶雨と位相の渦を唱える間だけで、隙の間は床へ降ります</li>
   <li><strong>行動の型</strong> (<a href="#boss-turns">ボスの行動の型</a>): 段階ごとに決まった順で続けて出し、1 巡の終わりに<strong>隙</strong> (鼓動が弱まり、環が傾いて床へ沈む。受けるダメージ 1.5 倍) が来ます</li>
 </ul>
@@ -7262,7 +7268,7 @@
   <li><strong>敵</strong> (置き切り、スポナー無し。日に焼けない)</li>
 <ul>
   <li><strong>亡霊兵</strong> 16 体: <strong>盾兵</strong>は正面からの攻撃を盾で受けて 35% に減らす (横か後ろへ回り込めば素通り)、<strong>弓兵</strong>は弓で撃つ。陣地では盾兵が前に並ぶ。倒すと 40% で<strong>錆びた記章</strong></li>
-  <li><strong>古戦場の将</strong> (ミニボス、体力 300・ボスバー): 大剣。強い攻撃は 3 つで、どれも<strong>鐘が鳴ってから来ます</strong></li>
+  <li><strong>古戦場の将</strong> (ミニボス、体力 900・ボスバー): 大剣。強い攻撃は 3 つで、どれも<strong>鐘が鳴ってから来ます</strong></li>
 <ul>
   <li><strong>薙ぎ払い</strong>: 大剣を頭の後ろへ振りかぶる → 鐘と<strong>足元の青い輪 (半径 5)</strong> → 輪の中に大ダメージ (+ 最大体力の 10%) と吹き飛ばし</li>
   <li><strong>返し刃</strong> (段階 2 から): 薙ぎ払いを振り抜いた所でもう一度鐘、<strong>外側まで届く青い輪 (半径 6.5)</strong> → 0.9 秒後に逆へ振り抜く (+ 最大体力の 6%)。1 振り目を輪の縁で避けただけでは当たるので、さらに外へ</li>
@@ -12151,17 +12157,17 @@
 <p>最下層の迷宮階から<strong>大階段</strong>で 20 ブロック降りると、48×48 のボスの間に出ます。 近づくとボスが召喚され、撃破すると<strong>遺物が必ず 1 本 (ティア 3 以上は 2 本)</strong> ドロップします。 ボスはティアに応じて体力 +45% × ティア・攻撃 +18% × ティアで強化され、遺物のほかに圧縮アイテムを 3 + ティア 個落とします。 <strong>門が原点から遠い迷宮のボスはさらに強く</strong> (体力は門の距離 3,000 ブロックごとに +100% で上限 4 倍、攻撃は 8,000 ブロックごとに +100% で上限 2 倍)、圧縮アイテムの量も増えます。</p>
 <ul>
   <li><strong>ボスの強さはティアと門の場所の距離で決まります</strong>。ボス自身のいる場所 (迷宮の中の座標) は見ません。技の固定ダメージにも攻撃と同じ「+18% × ティア」が掛かります</li>
-  <li><strong>体力は 1,024 を超えます</strong>。最大体力はバニラの上限 1,024 で止まるので、それより硬いボスは巨獣と同じ「名目の体力」で持ちます (受けるダメージを、防具の軽減の後で 1,024 ÷ 名目 倍に縮める)</li>
+  <li><strong>体力は表のとおりに持ちます</strong> (最大体力に上限はありません)。門が遠ければ、この値にさらに距離の倍率 (上限 4 倍) が掛かります</li>
 </ul>
 <table>
-<thead><tr><th>テーマ (ティア)</th><th>ボス</th><th>体力 (名目)</th></tr></thead>
+<thead><tr><th>テーマ (ティア)</th><th>ボス</th><th>体力 (門が原点のそばの時)</th><th>門が 9,000 ブロックより遠い時 (4 倍)</th></tr></thead>
 <tbody>
-<tr><td>朽ちた地下墓所 (1)</td><td>影喰らい</td><td>1,189</td></tr>
-<tr><td>灼鉄の炉獄 (2)</td><td>熔鉄の大公</td><td>1,178</td></tr>
-<tr><td>静律の白殿 (3)</td><td>理律の裁定者</td><td>1,786</td></tr>
-<tr><td>虚無の螺旋 (4)</td><td>虚無の使者</td><td>1,848</td></tr>
-<tr><td>錆蝕の工廠 (5)</td><td>錆母</td><td>2,925</td></tr>
-<tr><td>錆びる前の工廠 (5)</td><td>原型機</td><td>2,762</td></tr>
+<tr><td>朽ちた地下墓所 (1)</td><td>影喰らい</td><td>3,567</td><td>14,268</td></tr>
+<tr><td>灼鉄の炉獄 (2)</td><td>熔鉄の大公</td><td>3,534</td><td>14,136</td></tr>
+<tr><td>静律の白殿 (3)</td><td>理律の裁定者</td><td>5,358</td><td>21,432</td></tr>
+<tr><td>虚無の螺旋 (4)</td><td>虚無の使者</td><td>5,544</td><td>22,176</td></tr>
+<tr><td>錆蝕の工廠 (5)</td><td>錆母</td><td>8,775</td><td>35,100</td></tr>
+<tr><td>錆びる前の工廠 (5)</td><td>原型機</td><td>8,287</td><td>33,150</td></tr>
 </tbody>
 </table>
 <p>遺物は<strong>武器種 5 種</strong>あり、テーマごとに名前・色・加護が違います。</p>
