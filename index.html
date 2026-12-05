@@ -11344,7 +11344,7 @@
 <thead><tr><th>種族</th><th>系統</th><th>成体の特殊行動</th></tr></thead>
 <tbody>
 <tr><td><strong>Hamster (ハムスター)</strong></td><td>陸上型</td><td><strong>Ground Stomp</strong> — 騎乗中、8 ブロック以内に敵対Mobがいると自動発動。水平 4・上下 1 の範囲の<strong>敵対Mobだけ</strong>に <strong>4 + 0.1×Lv</strong> ダメージ (村人・プレイヤー・お供・動物は巻き込まない) + 打ち上げ。再使用 4 秒</td></tr>
-<tr><td><strong>Aquaeon (アクアエオン)</strong></td><td>水中型 (アホロートル風)</td><td><strong>Water Dash</strong> — 水中でジャンプキー (チャージ離し) で2秒持続のサステインドダッシュ (33 b/s, 全方向操舵可)、騎手に水中呼吸10秒付与</td></tr>
+<tr><td><strong>Aquaeon (アクアエオン)</strong></td><td>水中型 (アホロートル風)</td><td><strong>Water Dash</strong> — 水中でジャンプキーを押すと 2 秒間の突進 (33 ブロック/秒、見ている方へ)。再使用 3 秒。水に入ったアクアに乗っている間は、乗り手に<strong>コンジットパワー</strong>が付き、乗ったままの採掘も遅くならない</td></tr>
 <tr><td><strong>Sky Drake (スカイドレイク)</strong></td><td>空中型 (龍鳥風)</td><td><strong>Lightning Swoop</strong> — 騎乗中、8 ブロック以内に敵対Mobがいると自動発動。視線から 60° 以内・12 ブロック以内でいちばん近い<strong>敵対Mob</strong> 1 体に <strong>6 + 0.2×Lv</strong> ダメージの雷撃 + ELECTRIC_SPARK。再使用 4 秒</td></tr>
 </tbody>
 </table>
@@ -11447,13 +11447,17 @@
 </ul>
 <h3 id="pet-riding">✈️ 騎乗操作</h3>
 <table>
-<thead><tr><th>種族</th><th>W/A/S/D</th><th>Space (チャージ離し)</th><th>特殊</th></tr></thead>
+<thead><tr><th>種族</th><th>W/A/S/D</th><th>Space</th><th>特殊</th></tr></thead>
 <tbody>
-<tr><td><strong>Hamster</strong></td><td>通常走行 (3× base speed)</td><td>着地中なら y=0.45 ホップ</td><td>騎乗中の自動 AoE 攻撃</td></tr>
-<tr><td><strong>Aquaeon</strong></td><td>水中: 視線方向に thrust 0.08/tick (8 b/s)</td><td>水中で 2 秒持続ダッシュ (33 b/s) + 水中呼吸 + 60 tick cooldown</td><td>—</td></tr>
-<tr><td><strong>Sky Drake</strong></td><td>空中: <strong>W で見ている方へ飛ぶ</strong> (上を見れば上る・下を見れば降りる、Lv1 で 12 b/s。移動速度の成長で速くなり、ダッシュキーで ×1.4)、A/D で横、S で下がる。<strong>何も押さなければその場で浮く</strong></td><td><strong>押している間上昇</strong> (8 b/s)。地面で押すと飛び立つ。跳ぶ力のゲージは使わない</td><td>乗っている間は落下ダメージ無し</td></tr>
+<tr><td><strong>Hamster</strong></td><td>地上を走る (移動速度の 3.5 倍、Lv30 で約 17 ブロック/秒)。<strong>2 ブロックの段差を止まらずに登る</strong>。水には浮く</td><td>押すと <strong>3 秒間の加速</strong> (速さ 1.6 倍、Lv30 で約 28 ブロック/秒)。再使用 8 秒、また使えるようになると音が鳴る</td><td>騎乗中の自動 AoE 攻撃。落ちた高さのうち 5 ブロックぶんは落下ダメージに数えない (乗り手も同じ)</td></tr>
+<tr><td><strong>Aquaeon</strong></td><td>水中: 見ている方へ泳ぐ (12 ブロック/秒)。陸: 移動速度の 3 倍で歩き、1 ブロックの段差を登る</td><td>水中: 押すと <strong>2 秒間の突進</strong> (33 ブロック/秒)、再使用 3 秒。陸: 小さく跳ねる</td><td>水に入ったアクアに乗っている間、乗り手に<strong>コンジットパワー</strong> (水中で息が続く・明るく見える・採掘が少し速い)。乗ったままでも水中の採掘が遅くならない</td></tr>
+<tr><td><strong>Sky Drake</strong></td><td>空中: <strong>W で見ている方へ飛ぶ</strong> (上を見れば上る・下を見れば降りる、Lv1 で 12 ブロック/秒。移動速度の成長で速くなり、ダッシュキーで ×1.4)、A/D で横、S で下がる。<strong>何も押さなければその場で浮く</strong></td><td><strong>押している間上昇</strong> (8 ブロック/秒)。地面で押すと飛び立つ</td><td>乗っている間は落下ダメージ無し</td></tr>
 </tbody>
 </table>
+<ul>
+  <li>どの種も Space は<strong>押した瞬間に効きます</strong> (馬のような跳ぶ力のゲージは出ません)。ハムスターの加速とアクアの突進は、押しっぱなしにすると使えるようになるたびにまた始まります</li>
+  <li>登れる段差が増えるのは<strong>乗っている間だけ</strong>です (乗っていないペットは今までどおり柵を越えません)</li>
+</ul>
 <h3 id="pet-armor">🛡 ペット鎧 (Pet Armor)</h3>
 <p>騎乗ペット 3 種 (Hamster / Aquaeon / Sky Drake) の<strong>体に着せる鎧</strong>。素材は <strong>Mod の鉱石のうち人用の防具がある 11 種</strong>。1 枚で 3 種どれにも着せられ、見た目はペットの体に合わせて変わる (幼年・若年も着られる)。</p>
 <ul>
