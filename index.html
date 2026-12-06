@@ -4070,7 +4070,7 @@
 <blockquote><p><strong>Tips</strong>: 昼間は安全に通り過ぎることができますが、夜に屋外にいると上空から急降下してきます。弓で狙い撃つのが有効です。急降下攻撃は大ダメージ+スロウなので、盾を構えるか建物に入って回避しましょう。</p></blockquote>
 <hr>
 <h4 id="storm-feather">Storm Feather 加工アイテム</h4>
-<p>Storm Featherを素材として3種類のアイテムをクラフトできます (ほかに<a href="#weather-forecast">気圧計</a>の材料にもなります)。嵐の矢は弓の矢として使うたびに減るので、Storm Feather の使い道になります。</p>
+<p>Storm Featherを素材として4種類のアイテムをクラフトできます (ほかに<a href="#weather-forecast">気圧計</a>の材料にもなります)。嵐の矢と嵐の銃弾は撃つたびに減るので、Storm Feather の使い道になります。</p>
 <h5 id="storm-charm">嵐のチャーム (Storm Charm)</h5>
 <p>（ゲーム内名: ストームチャーム） 耐久力3の使い切りチャーム。右クリックで耐久を1消費し、30秒間の強力な移動バフを得られる。</p>
 <p><strong>効果</strong> (右クリック使用):</p>
@@ -4120,6 +4120,17 @@
 <pre><code>[       ] [ Arrow         ] [       ]
 [ Arrow ] [ Storm Feather ] [ Arrow ]
 [       ] [ Arrow         ] [       ]</code></pre>
+<h5 id="storm-round">嵐の銃弾 (Storm Round)</h5>
+<p>（ゲーム内名: 嵐の銃弾） <a href="#arcane-gun-ammo">錬成銃</a>の弾。どの錬成銃でも撃てる。</p>
+<ul>
+  <li><strong>空を飛んでいる敵に当たると、弾の威力が 2 倍</strong> (嵐の矢と同じ相手: ストーム・ロック・ファントム・ガスト・ブレイズ・ヴェックスなど、地面に着いていない飛ぶ敵)。散弾は当たった粒の合計が 2 倍になる</li>
+  <li>地上の敵には鉄弾と同じ威力 (×1.00)。距離減衰は 15% やわらぐ</li>
+  <li>防具の無視・無敵時間の無視は持たない</li>
+</ul>
+<p><strong>レシピ</strong> (8発クラフト):</p>
+<pre><code>[ Iron Round ] [ Iron Round    ] [ Iron Round ]
+[ Iron Round ] [ Storm Feather ] [ Iron Round ]
+[ Iron Round ] [ Iron Round    ] [ Iron Round ]</code></pre>
 <blockquote><p><strong>Tips</strong>: 嵐のチャームは序盤の移動手段として非常に優秀です。移動速度+ジャンプ力+低速落下の組み合わせで、短時間ながら疑似的な飛行が可能です。突風の羽根は緊急脱出や高所への移動に便利で、打ち上げ後に低速落下中に水平方向に移動することで長距離を滑空できます。</p></blockquote>
 <hr>
 <h4 id="voidcrawler">虚空の徘徊者 (Voidcrawler)</h4>
@@ -10822,7 +10833,7 @@
   <li><strong>熟練度</strong>: 銃をメインハンドに持って倒した敵の最大 HP × 0.8 (最低 1) ずつ貯まる。レベルの式は錬成武器と同じ</li>
 </ul>
 <h3 id="arcane-gun-ammo">弾薬 (共通弾 + 高価な弾)</h3>
-<p><strong>口径の縛りはありません。</strong> どの錬成銃も 7 種すべてを撃てます。安い鉄弾が基準で、 上位弾はコストと引き換えに倍率や特殊効果を持ちます。</p>
+<p><strong>口径の縛りはありません。</strong> どの錬成銃も 8 種すべてを撃てます。安い鉄弾が基準で、 上位弾はコストと引き換えに倍率や特殊効果を持ちます。</p>
 <table>
 <thead><tr><th>弾</th><th>倍率</th><th>追加効果</th><th>材料 (8個ぶん)</th></tr></thead>
 <tbody>
@@ -10830,6 +10841,7 @@
 <tr><td>徹甲弾 (Steel-Core Round)</td><td>×1.25</td><td>防具50%無視 / 減衰10%緩和</td><td>鉄インゴット3 + 火打石2 + 火薬1</td></tr>
 <tr><td>焼夷弾 (Incendiary Round)</td><td>×1.05</td><td>6秒 燃焼</td><td>鉄塊5 + ブレイズパウダー1</td></tr>
 <tr><td>冷凍弾 (Cryo Round)</td><td>×0.85</td><td>鈍足III + 凍結蓄積</td><td>鉄塊3 + 氷塊 (Packed Ice) 2 + 火薬1</td></tr>
+<tr><td>嵐の銃弾 (Storm Round)</td><td>×1.00</td><td><strong>空を飛んでいる敵には ×2.00</strong> / 減衰15%緩和</td><td>鉄弾8 + <a href="#storm-feather">嵐の羽根</a>1</td></tr>
 <tr><td>錬成弾 (Arcane Round)</td><td>×1.60</td><td>防具25%無視 / 貫通+1 / <strong>無敵時間無視</strong> / 減衰20%緩和</td><td>アメジスト3 + Status Coin1 + 鉄塊4 + 火薬1</td></tr>
 <tr><td>虚無弾 (Void Round)</td><td>×2.15</td><td>防具<strong>完全</strong>無視 / 貫通+2 / <strong>無敵時間無視</strong> / 減衰35%緩和</td><td>ヴォイドシャード3 + ナリタイトクリスタル1 + 鉄塊4 + 火薬1</td></tr>
 <tr><td>麻酔弾 (Tranquilizer Round)</td><td>×0.10</td><td>野生の<a href="#dinosaurs">恐竜</a>に昏睡 (12 + 銃の素の威力 × 減衰)、他の敵に鈍足 II 3 秒 / 減衰15%緩和 / <strong>オフハンドからしか込めない</strong></td><td>鉄塊3 + ハーブパウダー1 + 火薬1 + 発酵したクモの目1</td></tr>
