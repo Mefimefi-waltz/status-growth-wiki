@@ -1117,6 +1117,12 @@
         <li><a href="#w-ghast-cannon">💣 Ghast Cannon</a></li>
         <li><a href="#w-hell-forge-axe">🔥 Hell Forge Axe</a></li>
         <li><a href="#w-entropy-axe">🌀 Entropy Axe</a></li>
+        <li class="has-sub"><button type="button" class="nav-caret" aria-label="開閉" aria-expanded="false"></button><a href="#magic-weapons">🔮 魔法武器と魔力増幅</a>
+          <ul>
+            <li><a href="#総合-Lv-で伸びる">総合 Lv で伸びる</a></li>
+            <li><a href="#spell-power">魔力増幅</a></li>
+          </ul>
+        </li>
         <li><a href="#w-verdant-wand">🌿 Verdant Wand</a></li>
         <li><a href="#w-glacial-staff">❄️ Glacial Staff</a></li>
         <li><a href="#w-gaia-orb">🌍 Gaia Orb</a></li>
@@ -9012,6 +9018,7 @@
 <ul>
   <li>付くのは剣だけ。斧には付かない</li>
   <li>回復量が 0.5 以下の一撃では回復しない (Lv I は 10 を超えるダメージから効く)</li>
+  <li><a href="#magic-weapons">魔法武器</a>の魔法の当たりでは回復しない</li>
 </ul>
 <h4 id="auto-smelt">⛏️ Auto Smelt (自動精錬) — 採掘道具</h4>
 <table>
@@ -9093,7 +9100,7 @@
   <li>雹 (原点から 1,000 ブロック未満) も受け止めます。ダメージも、当たるたびに押し飛ばされるのも無く、胴の耐久が 1 減るだけです</li>
 </ul>
 <h3 id="frontier-enchantments">⚔️ 辺境エンチャント 9種 (Frontier Enchantments)</h3>
-<p><a href="#frontier-biomes">辺境バイオーム</a> / <a href="#nether-frontier-biomes">ネザー辺境バイオーム</a> / <a href="#end-frontier-biomes">エンド辺境バイオーム</a> の <strong>鉱石とボスドロップの使い道</strong>として用意した、<strong>武器専用</strong>のエンチャント群です。 対象は剣・斧・メイス (+ <code>Infernal Sledge</code>)。 <strong>9 種ともバニラに存在しないタイプの効果</strong>で、エンチャントテーブルや司書からは出ません。 <strong>ルーン祭壇でのみ入手できます。</strong></p>
+<p><a href="#frontier-biomes">辺境バイオーム</a> / <a href="#nether-frontier-biomes">ネザー辺境バイオーム</a> / <a href="#end-frontier-biomes">エンド辺境バイオーム</a> の <strong>鉱石とボスドロップの使い道</strong>として用意した、<strong>武器専用</strong>のエンチャント群です。 対象は剣・斧・メイス (+ <code>Infernal Sledge</code>)。 <strong>9 種ともバニラに存在しないタイプの効果</strong>で、エンチャントテーブルや司書からは出ません。 <strong>ルーン祭壇でのみ入手できます。</strong> 発動するのは手で殴った一撃だけで、矢や<a href="#magic-weapons">魔法武器</a>の魔法の当たりでは発動しません。</p>
 <p>触媒は <strong>Lv I / II が鉱石から採れる欠片、Lv III がボスドロップのトロフィー</strong>。 要求量は次元ごとに 3 段階あり、祭壇の召喚素材が 16 → 24 → 32 個と上がるのと同じ刻みです。</p>
 <table>
 <thead><tr><th>次元</th><th>Lv I</th><th>Lv II</th><th>Lv III</th></tr></thead>
@@ -9257,6 +9264,7 @@
 <tr><td>Siege Bolt (攻城弾)</td><td>─</td><td>3</td><td><strong>6</strong></td><td>火薬</td></tr>
 <tr><td>Deadeye (精密狙撃)</td><td>─</td><td>3</td><td><strong>21</strong></td><td>ネザークォーツ</td></tr>
 <tr><td>Armor Breaker (徹甲弾)</td><td>─</td><td>3</td><td><strong>8</strong></td><td>ネザライトの欠片</td></tr>
+<tr><td>Spell Power (魔力増幅)</td><td>─</td><td>3</td><td><strong>21</strong></td><td>ラピスラズリ</td></tr>
 </tbody>
 </table>
 <p><strong>上限が中途半端に低いものには理由があります。</strong></p>
@@ -9792,8 +9800,8 @@
   <li><strong>コスト</strong>: Status Coin x2 (インベントリのみ。Piggy Bank からは引かない) / 代替: 水分ゲージ -12</li>
   <li><strong>効果</strong>: 視線方向30ブロックの真空嵐を召喚 (半径2.5m)</li>
 <ul>
-  <li>通過した全敵に <strong>魔法ダメージ 60.0</strong> + <strong>Mining Fatigue V (5秒)</strong> + <strong>Weakness III (5秒)</strong></li>
-  <li><strong>30%の確率</strong>: NULL ANNIHILATION (即死級ダメージ 1,000)</li>
+  <li>通過した全敵に <strong>魔法ダメージ 60</strong> (総合 Lv と魔力増幅で伸びる → <a href="#magic-weapons">魔法武器と魔力増幅</a>) + <strong>Mining Fatigue V (5秒)</strong> + <strong>Weakness III (5秒)</strong></li>
+  <li><strong>30%の確率</strong>: NULL ANNIHILATION (即死級ダメージ 1,000。こちらは伸びない)</li>
 </ul>
   <li><strong>クールダウン</strong>: 20秒</li>
 </ul>
@@ -10446,6 +10454,73 @@
 </tbody>
 </table>
 <hr>
+<h3 id="magic-weapons">🔮 魔法武器と魔力増幅</h3>
+<p>次の 5 つは<strong>魔法武器</strong>です (説明のいちばん下に「魔法武器」と出ます)。</p>
+<table>
+<thead><tr><th>魔法武器</th><th>魔法</th><th>元の 1 発</th><th>撃てる間隔</th><th>当たる範囲</th></tr></thead>
+<tbody>
+<tr><td>翠のワンド (Verdant Wand)</td><td>Bloom Surge</td><td>ダメージなし</td><td>6 秒</td><td>半径 12 ブロック</td></tr>
+<tr><td>氷晶のスタッフ (Glacial Staff)</td><td>Frozen Lance</td><td>30</td><td>0.5 秒 (押したままだと 0.6 秒)</td><td>20 ブロックの線 (貫通)</td></tr>
+<tr><td>ガイアオーブ (Gaia Orb)</td><td>Terra Judgement</td><td>40</td><td>12 秒</td><td>半径 16 ブロックの見えている敵</td></tr>
+<tr><td>ナリタイトセプター (Nullite Scepter)</td><td>Null Storm</td><td>60 (30% で 1,000)</td><td>20 秒</td><td>30 ブロックの線</td></tr>
+<tr><td>星喰らいの天球儀</td><td>虚空光線</td><td>60</td><td>2 秒</td><td>48 ブロックの線</td></tr>
+</tbody>
+</table>
+<ul>
+  <li><strong>防具を無視する</strong>。防具の硬い相手ほど、剣や弓より通りがよい</li>
+  <li><strong>倒した手柄は撃った人の物</strong>。魔法だけで倒しても経験値・コイン・プレイヤーが倒した時の落とし物が出る。コインの「体力の半分以上を自分で削る」にも魔法の分が数えられる</li>
+  <li><strong>氷晶のスタッフ・ガイアオーブ・ナリタイトセプターは敵だけに当たる</strong>: 敵・野生の恐竜・巨獣種・訓練用人形と、自分を狙っている生き物。村人・家畜・ペットには当たらない</li>
+  <li><strong>ガイアオーブは見えている敵だけ</strong>。壁の向こうには届かない</li>
+  <li>魔法の当たりでは、右手の武器の辺境エンチャントと Life Steal、ワームスケイルの兜のクリティカルの追撃は発動しない</li>
+</ul>
+<h4 id="総合-Lv-で伸びる">総合 Lv で伸びる</h4>
+<p>魔法の 1 発は、総合 Lv が上がるほど強くなります。伸びは「1 体への毎秒」で決まっていて、総合 Lv の攻撃力 (+0.08 / 総合 Lv) の 7 割です。 これに魔法ごとの<strong>係数</strong>を掛けた分が 1 発に足されます。杖の説明の「魔法ダメージ」は、自分の総合 Lv と付いている魔力増幅を入れた数字です。</p>
+<table>
+<thead><tr><th>魔法</th><th>元の 1 発</th><th>係数</th><th>総合 Lv 100</th><th>総合 Lv 200</th></tr></thead>
+<tbody>
+<tr><td>氷晶のスタッフ</td><td>30</td><td>0.25</td><td>31.4</td><td>32.8</td></tr>
+<tr><td>ガイアオーブ</td><td>40</td><td>4</td><td>62.4</td><td>84.8</td></tr>
+<tr><td>ナリタイトセプター</td><td>60</td><td>10</td><td>116</td><td>172</td></tr>
+<tr><td>星喰らいの天球儀の光線</td><td>60</td><td>1</td><td>65.6</td><td>71.2</td></tr>
+</tbody>
+</table>
+<ul>
+  <li>係数は「同じ相手に当たる間隔 (秒)」。線の魔法はその半分、周りの全部に当たる魔法は 3 分の 1</li>
+  <li>ナリタイトセプターの 30% の 1,000 ダメージには何も足されない</li>
+</ul>
+<h4 id="spell-power">魔力増幅 (Spell Power)</h4>
+<p>魔法の 1 発を強くするエンチャントです。</p>
+<ul>
+  <li><strong>対象</strong>: 氷晶のスタッフ・ガイアオーブ・ナリタイトセプター・星喰らいの天球儀。翠のワンドはダメージが無いので付かない</li>
+  <li>Sharpness・Smite・Bane of Arthropods・Impaling・Density・Breach とは<strong>同時に付かない</strong> (星喰らいの天球儀は、殴りを伸ばすか光線を伸ばすかを選ぶ)</li>
+  <li>エンチャントテーブル・司書からは出ない。<strong>ルーンの書: Spell Power</strong> (翠琥珀 ×3 + 本 + アメジストの欠片) を作り、ルーン祭壇で本にする</li>
+  <li>Lv III までが書。そこから上は<a href="#限界突破-圧縮ブロックで上限を押し上げる">限界突破</a>で Lv XXI まで (触媒はラピスラズリ)</li>
+</ul>
+<table>
+<thead><tr><th>Lv</th><th>触媒</th><th>ラピス</th><th>XPコスト</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>Verdant Amber ×4</td><td>2</td><td>20</td></tr>
+<tr><td>II</td><td>Verdant Amber ×8</td><td>4</td><td>35</td></tr>
+<tr><td>III</td><td>Gaia Heart Gem ×4</td><td>6</td><td>55</td></tr>
+</tbody>
+</table>
+<p>伸びは「1 体への毎秒」で、書の 1 Lv ごとに +3、限界突破の 1 段ごとに +2。1 発に足される量は、これに係数を掛けた数です。</p>
+<table>
+<thead><tr><th>魔力増幅</th><th>毎秒</th><th>氷晶のスタッフ</th><th>ガイアオーブ</th><th>ナリタイトセプター</th><th>天球儀の光線</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>+3</td><td>+0.75</td><td>+12</td><td>+30</td><td>+3</td></tr>
+<tr><td>III</td><td>+9</td><td>+2.25</td><td>+36</td><td>+90</td><td>+9</td></tr>
+<tr><td>VI</td><td>+15</td><td>+3.75</td><td>+60</td><td>+150</td><td>+15</td></tr>
+<tr><td>IX</td><td>+21</td><td>+5.25</td><td>+84</td><td>+210</td><td>+21</td></tr>
+<tr><td>XII</td><td>+27</td><td>+6.75</td><td>+108</td><td>+270</td><td>+27</td></tr>
+<tr><td>XXI</td><td>+45</td><td>+11.25</td><td>+180</td><td>+450</td><td>+45</td></tr>
+</tbody>
+</table>
+<ul>
+  <li>例: 総合 Lv 200 で魔力増幅 XII の 1 発は、氷晶のスタッフ 39.6 / ガイアオーブ 192.8 / ナリタイトセプター 442 / 天球儀の光線 98.2</li>
+  <li>氷晶のスタッフは、右クリックを押したままだと 0.6 秒に 1 回撃つ。1 体への毎秒は 1 発の約 1.7 倍 (上の例で 66)</li>
+</ul>
+<hr>
 <h3 id="w-verdant-wand">🌿 Verdant Wand (翠琥珀の杖)</h3>
 <ul>
   <li><strong>カテゴリ</strong>: 魔法武器 (Magic Weapon) - 殴り用途不可</li>
@@ -10460,6 +10535,7 @@
   <li><strong>ボーナス</strong>: 4体以上ヒットで自分に <strong>再生 II (5秒)</strong></li>
   <li><strong>クールダウン</strong>: 6秒</li>
 </ul>
+  <li><a href="#magic-weapons">魔法武器</a>。ダメージが無いので、魔力増幅は付かない</li>
 </ul>
 <p><strong>レシピ</strong>:</p>
 <table class="recipe">
@@ -10479,10 +10555,10 @@
   <li><strong>コスト</strong>: 経験値ポイント -16（レベルではなくポイント消費）</li>
   <li><strong>効果</strong>: 視線方向20ブロック先まで貫通「冷気の槍」を発射</li>
 <ul>
-  <li>命中した全敵に <strong>魔法ダメージ 30.0</strong> + <strong>移動速度低下 IV (6秒)</strong> + <strong>脱力 I (6秒)</strong></li>
+  <li>命中した全敵に <strong>魔法ダメージ 30</strong> (総合 Lv と魔力増幅で伸びる → <a href="#magic-weapons">魔法武器と魔力増幅</a>) + <strong>移動速度低下 IV (6秒)</strong> + <strong>脱力 I (6秒)</strong></li>
   <li><strong>20%の確率</strong>: フリーズ追加 (Mining Fatigue V 3秒)</li>
 </ul>
-  <li><strong>クールダウン</strong>: ほぼなし（耐久消費が制限となるため）</li>
+  <li><strong>クールダウン</strong>: 0.5 秒 (同じ相手に魔法が当たる間隔と同じ。撃った分だけ当たる)。右クリックを押したままだと 0.6 秒に 1 回</li>
 </ul>
 </ul>
 <p><strong>レシピ</strong>:</p>
@@ -10504,7 +10580,7 @@
   <li><strong>緊急発動</strong>: コインがない場合は <strong>水分ゲージ -8</strong> で代替発動</li>
   <li><strong>効果</strong>:</li>
 <ul>
-  <li>半径16ブロック内の全敵に <strong>魔法ダメージ 40.0</strong> + <strong>移動速度低下 II (10秒)</strong> + <strong>発光 (20秒)</strong></li>
+  <li>半径16ブロック内の<strong>見えている</strong>全敵に <strong>魔法ダメージ 40</strong> (総合 Lv と魔力増幅で伸びる → <a href="#magic-weapons">魔法武器と魔力増幅</a>) + <strong>移動速度低下 II (10秒)</strong> + <strong>発光 (20秒)</strong></li>
   <li>ランダムな1体に追加: <strong>Wither V (5秒)</strong></li>
   <li>自分に <strong>耐性 II + 攻撃力上昇 II (15秒)</strong></li>
 </ul>
@@ -12643,7 +12719,7 @@
 <tr><td>天裂の牙剣</td><td>116 / 2.4</td><td>雷が落ち、周囲 6 の敵に防具無視 20</td><td>視線方向へ飛翔 + 4 秒の低速落下 (再使用 2 秒)</td><td>移動速度 +20%</td></tr>
 <tr><td>歩島の甲殻槌</td><td>164 / 0.8</td><td>半径 7 に衝撃波 30 + 打ち上げ。落ちながら当てると叩きつけ (メイスの 2 倍、3 ブロックより高くからなら地面が砕ける)</td><td>震脚: 半径 10 の敵に 25 ダメージ、跳ね上げて鈍足 III (再使用 4 秒)</td><td>最大 HP +40、ノックバック無効</td></tr>
 <tr><td>熔界の顎斧</td><td>140 / 1.2</td><td>15 秒炎上 + 防具無視 25</td><td>隕石雨: 視線の先に爆発する大火球 5 発 (再使用 5 秒)</td><td>火炎耐性</td></tr>
-<tr><td>星喰らいの天球儀</td><td>80 / 2.0</td><td>引き寄せ + 防具無視 15</td><td>虚空光線: 視線上 48 ブロックの地形を消し、線上の敵に防具無視 60 と引き寄せ (再使用 2 秒)</td><td>低速落下、リーチ +2</td></tr>
+<tr><td>星喰らいの天球儀</td><td>80 / 2.0</td><td>引き寄せ + 防具無視 15</td><td>虚空光線: 視線上 48 ブロックの地形を消し、線上の敵に防具無視の魔法ダメージ 60 と引き寄せ (再使用 2 秒)。<a href="#magic-weapons">魔法武器</a>の魔法で、総合 Lv と魔力増幅で伸びる</td><td>低速落下、リーチ +2</td></tr>
 <tr><td>徘徊塔の脚槍</td><td>130 / 2.2</td><td>後方 12 ブロックを貫き、線上の敵に防具無視 40</td><td>位相跨ぎ: 壁を無視して最大 14 ブロック跳ぶ (再使用 3 秒)</td><td>攻撃リーチ +5、ブロック到達 +3</td></tr>
 <tr><td>溶鉱炉の落とし鎚</td><td>144 / 1.0</td><td>鍛え潰し: 防具無視 20 と、相手の防具を 10 秒 -4 (打つたびに -4 ずつ -12 まで。効果「鍛え潰し」I〜III)。落ちながら当てると<strong>落とし打ち</strong> (メイスの 2.5 倍、鍛え潰しが一気に入り蒸気の衝撃波)</td><td>地上: 排気 ─ 前 8 ブロックの扇 (左右 35°) に蒸気を噴き、敵に 18 ダメージと押し出し。自分の火も消える (再使用 3 秒)。<strong>空中: 蒸気の跳躍</strong> ─ 8 ブロックほど跳ね上がり、落ちた高さはそこから数え直す (再使用 1.5 秒。続けて跳んでも空を登り続けられない。低速落下・浮遊の間は跳ばない)</td><td>防具 +6、防具強度 +4</td></tr>
 </tbody>
