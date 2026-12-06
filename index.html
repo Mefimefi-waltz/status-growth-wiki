@@ -942,6 +942,7 @@
         <li><a href="#compressed-chest-t1-t2">🧰 Compressed Chest T1 / T2</a></li>
         <li><a href="#compressed-ender-chest-t1-t2">🟪 Compressed Ender Chest T1 / T2</a></li>
         <li><a href="#compressed-furnace-t1-t2">🔥 Compressed Furnace T1 / T2</a></li>
+        <li><a href="#compressed-hopper-t1-t2">🪣 Compressed Hopper T1 / T2</a></li>
         <li><a href="#machine-piggy">🐷 Piggy Bank</a></li>
         <li><a href="#machine-brick-piggy">🧱 Brick Piggy Bank</a></li>
         <li><a href="#pouches">👝 ポーチ</a></li>
@@ -8289,6 +8290,44 @@
 </table>
 <p><strong>レシピ (T2)</strong>: 圧縮かまど T1 × 9 (同じ並び)</p>
 <hr>
+<h3 id="compressed-hopper-t1-t2">🪣 Compressed Hopper T1 / T2 (圧縮ホッパー)</h3>
+<ul>
+  <li><strong>概要</strong>: ホッパーを圧縮した、枠が多く、1 回にたくさん運ぶホッパー。形・置き方・向きはホッパーと同じです。</li>
+</ul>
+<table>
+<thead><tr><th></th><th>枠</th><th>1 回に運ぶ数</th><th>作り方</th></tr></thead>
+<tbody>
+<tr><td>ホッパー (バニラ)</td><td>5</td><td>1 個</td><td>─</td></tr>
+<tr><td><strong>T1</strong></td><td>18 (9×2)</td><td>3 個</td><td>ホッパー 9 個</td></tr>
+<tr><td><strong>T2</strong></td><td>18 (9×2)</td><td>27 個</td><td>圧縮ホッパー T1 9 個</td></tr>
+</tbody>
+</table>
+<ul>
+  <li>運ぶ間隔はホッパーと同じ (0.4 秒に 1 回)。1 秒あたりにすると、ホッパー 2.5 個・T1 7.5 個・T2 67.5 個です。</li>
+  <li>1 回に「向いた先へ出す」と「上から吸う」を両方します。数はそれぞれ T1 が 3 個まで、T2 が 27 個までです。</li>
+</ul>
+<ul>
+  <li><strong>ホッパーと同じ所</strong>:</li>
+<ul>
+  <li>上の入れ物から吸い、向いた先の入れ物へ出します。口に落ちた物も拾います (落ちている物は 1 かたまりずつ)。</li>
+  <li><strong>レッドストーンの信号で止まります</strong>。比較器で中身の量を読めます。</li>
+  <li>相手が受け取らない物は運びません (かまどの燃料の枠、種類の決まった<a href="#machine-qsu">量子ストレージ</a>など)。トロッコ・コンポスターにも使えます。</li>
+  <li>バニラのホッパーとつないで使えます。</li>
+</ul>
+  <li><strong>回収</strong>: ツルハシで掘ります。中身は撒かれます。</li>
+  <li><strong>戻す</strong>: 作業台に 1 個置くと、1 つ下の段が 9 個出ます (T2 → T1 9 個、T1 → ホッパー 9 個)。</li>
+  <li><strong>見た目</strong>: T1 は口の縁に金の帯、T2 は金の帯が太く、胴に緑の宝石が付きます。</li>
+</ul>
+<p><strong>レシピ (T1)</strong>:</p>
+<table class="recipe">
+<tbody>
+<tr><td>Hopper</td><td>Hopper</td><td>Hopper</td></tr>
+<tr><td>Hopper</td><td>Hopper</td><td>Hopper</td></tr>
+<tr><td>Hopper</td><td>Hopper</td><td>Hopper</td></tr>
+</tbody>
+</table>
+<p><strong>レシピ (T2)</strong>: 圧縮ホッパー T1 × 9 (同じ並び)</p>
+<hr>
 <h3 id="machine-piggy">🐷 Piggy Bank (貯金箱)</h3>
 <ul>
   <li><strong>概要</strong>: Status Coinを貯蔵できるブロック。</li>
@@ -12737,6 +12776,8 @@
 <tr><td><code>/sgdebug fix checkall</code></td><td>どこでも</td><td>自動の判定を全部、順に行う (アップデート前の確認用)</td></tr>
 <tr><td><code>/sgdebug fix results</code></td><td>どこでも</td><td>自動の判定の結果 (件ごとに PASS / FAIL と測った数字)</td></tr>
 <tr><td><code>/sgdebug fix export</code></td><td>どこでも</td><td>修正の置き場の全部の件を、確かめ方の文書 (件ごとに、やること・コマンド・期待する結果) としてサーバーの <code>statusgrowth_debug/fix_cases.md</code> に書き出す</td></tr>
+<tr><td><code>/sgdebug review</code></td><td>どこでも</td><td><strong>今回の更新で入れた物の一覧</strong>をチャットに出す (依頼の番号の順。行の青い字を押すと、その件の準備をして運ぶ)。打った人はロビーの東の端の書見台へ運ばれる (同じ一覧の本があり、ページの青い字を押しても同じ)</td></tr>
+<tr><td><code>/sgdebug review check</code></td><td>どこでも</td><td>一覧の件の自動の判定を、まとめて順に行う。結果は <code>/sgdebug fix results</code></td></tr>
 <tr><td><code>/sgdebug showcase [machines または weapons または trims … または clear]</code></td><td>どこでも</td><td><code>/sgshowcase</code> の展示を、デバッグ次元の決まった場所 (x = -700・z = 200) に並べて、打った人を運ぶ。後ろの言葉は <code>/sgshowcase</code> と同じ (付けなければ <code>machines</code>)。片付けは <code>/sgdebug showcase clear</code></td></tr>
 <tr><td><code>/sgdebug rebuild</code></td><td>どこでも</td><td>デバッグ次元のロビーを建て直す</td></tr>
 <tr><td><code>/sgdebug state</code></td><td>どこでも</td><td>デバッグ次元の保存の様子 (ロビーと修正の置き場が建っているか・覚えている戻り先の数)</td></tr>
