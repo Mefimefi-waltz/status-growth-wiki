@@ -2803,7 +2803,7 @@
 <thead><tr><th>アイテム</th><th>加工方法</th><th>用途</th></tr></thead>
 <tbody>
 <tr><td><strong>Heavy Flour</strong></td><td>Herbal Grinder: Heavy Wheat → x1</td><td>パン、タルト、リゾット、パイ等</td></tr>
-<tr><td><strong>Heavy Dough</strong></td><td>クラフト: <strong>重力麦 ×3</strong> (粉もポーションも要らない) / Heavy Flour + Water Bottle (ポーションなら種類を問わず受け付ける)</td><td>Heavy Bread・重力麦のビスケット・バナナブレッドの材料</td></tr>
+<tr><td><strong>Heavy Dough</strong></td><td>クラフト: <strong>重力麦 ×3</strong> (粉も水も要らない) / Heavy Flour + 水の瓶 (ガラス瓶は返る。水でないポーションでは作れない) / <strong>Heavy Flour ×3 + 水入りバケツ → ×3</strong> (空のバケツは返る)</td><td>Heavy Bread・重力麦のビスケット・バナナブレッドの材料</td></tr>
 <tr><td><strong>Heavy Bread</strong></td><td>かまど/燻製器: Heavy Dough を焼く</td><td>Tier 1 食品 (🍖7 / 💛0.9)・<strong>満ち足りる 6 分・日持ち 30 日</strong></td></tr>
 <tr><td><strong>Soul Yam Paste</strong></td><td>Herbal Grinder: Soul Yam → x1</td><td>シチュー、カレー、ラーメン等</td></tr>
 <tr><td><strong>Purified Tox-Spore</strong></td><td>かまど/燻製器: Tox-Spore を焼く</td><td>Purified Tox Capsuleの材料</td></tr>
@@ -2973,7 +2973,7 @@
 <p><strong>料理の効果は長く続きます</strong> ─ 作業台の料理で 3 分、調理台の料理は 9〜15 分。金のニンジンは腹持ちが良いだけですが、料理はその上に効果が付きます。</p>
 <p><strong>手間のかかる料理ほど長く効きます</strong>: 生・作業台 = 基準 / かまど・漬物 = 1.5 倍 / 調理台 = 2 倍 / 調理台で中間素材を 2 つ以上使う料理 (Tier 3・4) = 3 倍。 数字は料理ごとに書いてあり、アイテムの説明にそのまま出ます。料理人の印 (★ 1.5 倍・★★ 2 倍) はこの上に掛かります。</p>
 <h3 id="kitchen-2026-11">🥖 重力麦の料理と、使い道の少なかった素材の料理</h3>
-<p>重力麦は <strong>密度が高く、ずっと持つ</strong> のが売りです。同じ料理を普通の小麦で作ると、あまり持ちません。 重力生地は作業台で <strong>重力麦 ×3</strong> から作れます (ハーブグラインダーで粉にする道もそのまま)。</p>
+<p>重力麦は <strong>密度が高く、ずっと持つ</strong> のが売りです。同じ料理を普通の小麦で作ると、あまり持ちません。 重力生地は作業台で <strong>重力麦 ×3</strong> から作れます。ハーブグラインダーで粉にしたら、重力小麦粉 + 水の瓶で 1 つ (瓶は返る)、重力小麦粉 ×3 + 水入りバケツで 3 つ (バケツは返る)。</p>
 <table>
 <thead><tr><th>料理</th><th>作り方</th><th>🍖</th><th>💛</th><th>腐敗</th><th>効果</th></tr></thead>
 <tbody>
@@ -3346,10 +3346,11 @@
   <li><strong>減る物</strong>: 餌は<strong>魚が</strong>釣れるたびに 1 つ (宝・がらくたは餌を食べないので減らない。逃げられた・外れた時も減らない)。 糸が切れると針 1 つ (掛かっていたのが魚なら餌も 1 つ)。糸と浮きは減りません。 設定でやり取りを切った時 (バニラの釣り) も仕掛けの重みが効き、餌が減ります</li>
   <li>投げた後に<strong>別の竿へ持ち替えると、その投げは終わります</strong> (投げた竿の仕掛けで計算しているため)</li>
   <li>竿が<strong>壊れると、付けていた仕掛けは持ち物へ返ります</strong> (入らなければ足元)</li>
+  <li>仕掛けを付けたままの竿も <strong>Coin Backpack に入ります</strong> (取り出しても仕掛けと傷はそのまま)</li>
   <li><strong>仕掛けを付けた竿は、別の竿と合わせて直せません</strong> (作業台で 2 本・金床の右・砥石の 2 つ目。合わせると消える側の仕掛けが消えるため)。仕掛けを外してから合わせる</li>
   <li>釣り合い (ダミーの釣り人の 1 時間の稼ぎを、湖・雨の夜の川・沼・深い海・暖かい深い海の平均で): <strong>ふつうの腕は釣りやすい ≒ 狙う</strong> (狙うが 1.13 倍)・<strong>上手い腕は狙うが 1.41 倍</strong>・子どもは釣りやすいが 2 倍。 ありふれた魚はどの一式でもふつうの腕で 9 割以上。湖 (ありふれた魚ばかり) では釣りやすい仕掛け、深い海 (希少な魚) では狙う仕掛けが稼げる</li>
 </ul>
-<p><strong>竿</strong> (作り替えても、仕掛け・エンチャント・耐久はそのまま新しい竿へ移る):</p>
+<p><strong>竿</strong> (作り替えても、仕掛け・エンチャント・耐久はそのまま新しい竿へ移る。材料は <strong>3 つちょうど</strong> ─ 1 つでは作れない):</p>
 <table>
 <thead><tr><th>竿</th><th>作り方</th><th>巻く速さ</th><th>糸の強さ</th><th>本当たりの窓</th><th>耐久</th></tr></thead>
 <tbody>
