@@ -1025,6 +1025,7 @@
         <li><a href="#要求量の刻み">要求量の刻み</a></li>
         <li><a href="#対象エンチャントと触媒">対象エンチャントと触媒</a></li>
         <li><a href="#祭壇で上げた段のダメージ">祭壇で上げた段のダメージ</a></li>
+        <li><a href="#protection-cap">🛡️ 防具の耐性エンチャントは合計 20 点で止まる</a></li>
         <li><a href="#金床はバニラの上限までしか足せない">🔒 金床はバニラの上限までしか足せない</a></li>
         <li><a href="#上限突破レベルは-自然には-出てこない">🚫 上限突破レベルは「自然には」出てこない</a></li>
         <li><a href="#ritual-site">🕯️ 儀式場</a></li>
@@ -9194,12 +9195,13 @@
 <thead><tr><th>エンチャント</th><th>バニラ最大</th><th>書での到達点</th><th>触媒 (Lv順)</th><th>XPコスト</th></tr></thead>
 <tbody>
 <tr><td><strong>Sharpness (鋭利)</strong></td><td>V</td><td>VII</td><td>Glacial Prism x4 / Gaia Heart Gem x4</td><td>20 / 30</td></tr>
-<tr><td><strong>Protection (防護)</strong></td><td>IV</td><td>VI</td><td>Glacial Prism x4 / Gaia Heart Gem x4</td><td>20 / 30</td></tr>
+<tr><td><strong>Protection (ダメージ軽減)</strong></td><td>IV</td><td>VI</td><td>Glacial Prism x4 / Gaia Heart Gem x4</td><td>20 / 30</td></tr>
 <tr><td><strong>Efficiency (効率)</strong></td><td>V</td><td>VII</td><td>Verdant Amber x4 / Glacial Prism x4</td><td>15 / 25</td></tr>
 <tr><td><strong>Fortune (幸運)</strong></td><td>III</td><td>V</td><td>Glacial Prism x4 / Nullite Crystal x4</td><td>25 / 40</td></tr>
 <tr><td><strong>Power (射撃ダメージ)</strong></td><td>V</td><td>VII</td><td>Glacial Prism x4 / Aether Opal x4</td><td>20 / 30</td></tr>
 </tbody>
 </table>
+<blockquote><p>Protection は、防具 4 部位すべてに付けるなら <strong>V で上限に届きます</strong> (→ <a href="#protection-cap">防具の耐性エンチャントは合計 20 点で止まる</a>)。</p></blockquote>
 <hr>
 </section>
 
@@ -9242,7 +9244,7 @@
 <tr><td>Impaling (水生特効)</td><td>5</td><td>5</td><td><strong>23</strong></td><td>ネザークォーツ</td></tr>
 <tr><td>Density (重撃)</td><td>5</td><td>5</td><td><strong>23</strong></td><td>黒曜石</td></tr>
 <tr><td>Breach (防具貫通)</td><td>4</td><td>4</td><td><strong>6</strong></td><td>黒曜石</td></tr>
-<tr><td>Protection (防護)</td><td>4</td><td>6</td><td><strong>24</strong></td><td>鉄インゴット</td></tr>
+<tr><td>Protection (ダメージ軽減)</td><td>4</td><td>6</td><td><strong>24</strong></td><td>鉄インゴット</td></tr>
 <tr><td>Fire Protection (火炎耐性)</td><td>4</td><td>4</td><td><strong>22</strong></td><td>マグマクリーム</td></tr>
 <tr><td>Blast Protection (爆発耐性)</td><td>4</td><td>4</td><td><strong>22</strong></td><td>火薬</td></tr>
 <tr><td>Projectile Protection (飛び道具耐性)</td><td>4</td><td>4</td><td><strong>22</strong></td><td>火打石</td></tr>
@@ -9274,6 +9276,7 @@
   <li><strong>Armor Breaker は 8 止まり。</strong> 同じ理由で、Lv8 でちょうど有効度 0 になるよう 1 レベルあたり -0.125 に置いてあります。</li>
   <li><strong>Multishot / Quick Charge / Infinity / Silk Touch / Mending は対象外。</strong> レベルという概念が効かないためです。 クロスボウの手数は代わりに <a href="#弓-クロスボウ専用エンチャント-8種">Autoloader</a> で伸ばします。</li>
   <li><strong>辺境エンチャント 9 種も対象外。</strong> Lv III はボスドロップのトロフィー限定、という設計を守るためです。</li>
+  <li><strong>逆に、防具の耐性エンチャント 5 種は上限まで上げても、途中から効き目が増えません。</strong> 4 部位の合計 20 点で止まるためです (→ <a href="#protection-cap">防具の耐性エンチャントは合計 20 点で止まる</a>)。</li>
 </ul>
 <h3 id="祭壇で上げた段のダメージ">祭壇で上げた段のダメージ</h3>
 <p>Sharpness・Smite・Bane of Arthropods・Power は、<strong>祭壇で上げた段だけ、1 段の伸びが大きくなります</strong>。 書や台で届く Lv までは、バニラと同じ値です。</p>
@@ -9293,6 +9296,37 @@
   <li>バニラの式のままだと Power は 1 段 +0.5 (矢 1 本あたり約 +1.5) です。</li>
   <li>Impaling・Density の式はバニラのままです。</li>
   <li>クロスボウの Deadeye (精密狙撃) も、祭壇で上げた段は 1 段の伸びが 3 倍になります (→ <a href="#クロスボウ-5種">クロスボウ</a> の表)。</li>
+</ul>
+<h3 id="protection-cap">🛡️ 防具の耐性エンチャントは合計 20 点で止まる</h3>
+<p>次の 5 種は、<strong>防具 4 部位に付いている分を足した点数</strong>で効きます。 点数は <strong>20 点で止まります</strong>。これはバニラと同じ決まりで、限界突破しても変わりません。</p>
+<table>
+<thead><tr><th>エンチャント</th><th>1 Lv あたりの点数</th><th>効くダメージ</th></tr></thead>
+<tbody>
+<tr><td>Protection (ダメージ軽減)</td><td>1</td><td>ほとんど全部</td></tr>
+<tr><td>Fire Protection (火炎耐性)</td><td>2</td><td>火・溶岩</td></tr>
+<tr><td>Blast Protection (爆発耐性)</td><td>2</td><td>爆発</td></tr>
+<tr><td>Projectile Protection (飛び道具耐性)</td><td>2</td><td>矢などの飛び道具</td></tr>
+<tr><td>Feather Falling (落下耐性)</td><td>3</td><td>落下</td></tr>
+</tbody>
+</table>
+<p>1 回のダメージに効く物の点数を全部足してから、20 点で切ります (火のダメージなら Protection と Fire Protection の合計)。 1 点ごとに受けるダメージが元の 4 % ずつ減り、20 点では<strong>元の 20 %</strong> (10 ダメージなら 2) まで減ります。</p>
+<table>
+<thead><tr><th>防具に付けた物</th><th>合計</th><th>10 ダメージの攻撃で受けるダメージ</th></tr></thead>
+<tbody>
+<tr><td>Protection IV を 4 部位 (バニラの最高)</td><td>16 点</td><td>3.6</td></tr>
+<tr><td>Protection V を 4 部位</td><td>20 点</td><td><strong>2</strong></td></tr>
+<tr><td>Protection VII を 4 部位</td><td>28 点 → 20 点</td><td><strong>2</strong></td></tr>
+<tr><td>Protection XXIV を 4 部位</td><td>96 点 → 20 点</td><td><strong>2</strong></td></tr>
+<tr><td>Protection VII を 3 部位 (胸はエリトラ)</td><td>21 点 → 20 点</td><td><strong>2</strong></td></tr>
+<tr><td>Protection XX を 1 部位だけ</td><td>20 点</td><td><strong>2</strong></td></tr>
+</tbody>
+</table>
+<ul>
+  <li><strong>4 部位すべてに付けるなら、Protection は V で上限に届きます</strong> (V・VI はルーンの書で作れます)。 4 部位すべてに付けたまま VI 以上に上げても、受けるダメージは減りません。限界突破に素材を注ぐ前に確かめてください。</li>
+  <li>限界突破が役に立つのは、<strong>少ない部位で 20 点に届かせたい時</strong>です。エリトラなど Protection を付けられない物を 着ける部位があっても、残りの部位の Lv を上げれば 20 点に届きます (3 部位なら VII、2 部位なら X、1 部位なら XX)。</li>
+  <li>Protection V を 4 部位に付けていれば、落下のダメージも既に 20 点です。Feather Falling を足しても、落下のダメージは減りません。</li>
+  <li>Fire Protection の「燃える時間が短くなる」と Blast Protection の「爆発で飛ばされにくくなる」も、4 部位の Lv の合計で効きます。 どちらも 1 Lv で 15 % ずつ効き、合計 VII で上限です。</li>
+  <li>防具の値 (鎧のマーク) で減る分は別に計算され、この軽減とは掛け算で重なります。耐性のステータス効果も同じです。</li>
 </ul>
 <h3 id="金床はバニラの上限までしか足せない">🔒 金床はバニラの上限までしか足せない</h3>
 <p>バニラの金床は <strong>同じレベルの物を 2 つ並べると 1 段上がります</strong>。 何もしなければ <strong>Unbreaking III + III = IV</strong> が金床だけで通り、祭壇も圧縮ブロックも要らなくなります。</p>
