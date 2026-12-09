@@ -479,6 +479,7 @@
           </ul>
         </li>
         <li><a href="#nether-roof">🌑 ネザーの天井の上</a></li>
+        <li><a href="#void-depth">🕳️ 奈落は深いほど痛い</a></li>
         <li><a href="#環境ハザードの防護手段">環境ハザードの防護手段</a></li>
         <li><a href="#sanctuary">🛡️ Sanctuary Projector</a></li>
         <li><a href="#sanctuary-lantern">🕯️ Sanctuary Lantern</a></li>
@@ -1986,6 +1987,8 @@
 <tr><td><code>rust_corrosion_enabled</code></td><td>true</td><td>錆びた世界で濡れている間、身に着けた鉄・鎖・銅の道具と防具が錆びる (10 分で 1 段・最大 3 段、耐久の減り 1.5〜3 倍)。切っても付いた錆は残る</td></tr>
 <tr><td><code>magnetic_storm_scorches_ground</code></td><td>true</td><td>磁気嵐の雷が落ちた所の自然の地面 (錆草ブロック・錆土・錆砂) を雷焼けの土にする。平均 45 分で戻る (切ると地形を一切変えない)</td></tr>
 <tr><td><code>nether_roof_darkness_enabled</code></td><td>true</td><td><a href="#nether-roof">ネザーの天井</a>の岩盤より上 (y 127 以上) にいる間、強い暗闇 + 盲目を付ける</td></tr>
+<tr><td><code>void_damage_ramp_start_depth</code></td><td>64</td><td><a href="#void-depth">奈落</a>のダメージが最大 HP の割合で強くなり始める深さ (その次元の底から何ブロック下か、64〜100,000)</td></tr>
+<tr><td><code>void_damage_kill_depth</code></td><td>1000</td><td>奈落の 1 回のダメージが最大 HP の 100% になる深さ。これより下は 1 回で必ず死ぬ (始まりの深さ + 16 以上)</td></tr>
 <tr><td><code>enemy_scaling_enabled</code></td><td>true</td><td>距離による敵の強化</td></tr>
 <tr><td><code>dual_wield_enabled</code></td><td>true</td><td>二刀流 (左クリックの左右交互・右クリックの防御) と両手武器の構え・減速</td></tr>
 <tr><td><code>enemy_scaling_multiplier</code></td><td>1.0</td><td>敵強化の倍率 (0〜10)</td></tr>
@@ -2661,6 +2664,17 @@
   <li>config <code>nether_roof_darkness_enabled</code> (既定 <code>true</code>) で切れる</li>
 </ul>
 <p>ネザーの森を抜けるには、代わりに枯れ木剤 <a href="#big-motor">ビッグモーター</a> で道を開きます。</p>
+<hr>
+<h3 id="void-depth">🕳️ 奈落は深いほど痛い (The Void)</h3>
+<p>奈落のダメージは、<strong>底から深く落ちるほど強く</strong>なります。総合 Lv が上がって HP と回復が伸びても、奈落に落ちたら助かりません。</p>
+<ul>
+  <li>ダメージが始まるのはバニラと同じ<strong>底の 64 ブロック下</strong> (オーバーワールドなら y -128、ネザー・エンドなら y -64)。 深さは y の数字でなく、<strong>その次元の底から</strong>数えます</li>
+  <li>1 回のダメージは <strong>最大 HP (+ 衝撃吸収) の割合</strong>で、ダメージが始まる所で 0%、<strong>底の 1,000 ブロック下で 100%</strong> まで深さに比例して増えます。 それより下は 1 回で必ず死にます。バニラの 1 回 4 より小さくはなりません (HP の少ないうちはバニラとほぼ同じ)</li>
+  <li>ふつうに落ちると、<strong>Lv に関係なく、ダメージが始まってから 3〜4 秒</strong> (底から 300 ブロックほど) で死にます。 HP 20 のころは今までどおり 2 秒ほど。低速落下だと 7〜10 秒かかります</li>
+  <li>対象はプレイヤーだけです (Mob の奈落はバニラのまま)。不死のトーテム・踏みとどまり・回避の特技・エーテルオパール一式の回避では耐えられません</li>
+  <li>エリトラとロケット花火で戻るなら、ダメージが始まってすぐのうちに。エンドとリフトでは装飾品の<a href="#accessories-frontier-stalls">命綱の留め具</a>が、ダメージの始まる前に引き戻します</li>
+  <li>config <code>void_damage_ramp_start_depth</code> (既定 64)・<code>void_damage_kill_depth</code> (既定 1000) で深さを変えられます</li>
+</ul>
 <hr>
 <h3 id="環境ハザードの防護手段">環境ハザードの防護手段</h3>
 <p>大気デバフと異常気象は別の処理ですが、<strong>防護の判定は共通</strong>です。</p>
