@@ -1324,6 +1324,7 @@
             <li><a href="#gate-rekindle">眠った門を生み直す</a></li>
           </ul>
         </li>
+        <li><a href="#dungeon-records">迷宮の踏破と特典</a></li>
         <li><a href="#op2">コマンド</a></li>
         <li><a href="#config-statusgrowth-json-3">設定</a></li>
         <li class="has-sub"><button type="button" class="nav-caret" aria-label="開閉" aria-expanded="false"></button><a href="#mini-dungeons">🔮 ミニダンジョンとエッセンス</a>
@@ -2702,6 +2703,24 @@
   <li><strong>構造</strong>: 装置の真上 20 ブロック以内に「屋根」(空気以外なら何でも) があり、装置の 1 段上の高さから東西南北を 25 ブロックまで見て、3 方向以上に「壁」(固体ブロックかハーフブロック) があること。</li>
   <li><strong>燃料</strong>: <code>Status Coin</code> (1枚で5分間稼働 = 6000 tick)、<strong>聖域電池</strong> (20 分)、<strong>喰らう者の胃嚢</strong> (12 分)。GUI の燃料スロットに入れます。</li>
 </ul>
+  <li><strong>燃費の改良</strong>: 画面の下の段の枠に<strong>コインを入れると、その場で払って燃費が良くなります</strong> (圧縮コイン・コインの束も、残りの値段に収まる分だけ取ります。余った分は画面を閉じると戻ります)。全部で 5 段。<strong>燃料はどれも同じ割合で長くもちます</strong> (聖域電池・胃嚢も)。ホードの間に結界の修理で焚くコイン・電池の数は変わりません。</li>
+<ul>
+  <li><strong>壊しても改良は消えません</strong> (アイテムが覚えていて、置き直すとその段のまま)。宿屋・Coin Town の常時稼働の投影機は燃料を使わないので改良できません</li>
+  <li>段の上がり方は「1 時間に使うコインが 2 枚ずつ減る」。どの段も浮くコインが同じなので、<strong>値段 ÷ 2 がその段の元が取れる時間</strong>です</li>
+</ul>
+</ul>
+<table>
+<thead><tr><th>段</th><th>値段</th><th>1 時間のコイン</th><th>コイン 1 枚で</th><th>その段の元が取れるまで (動かした時間)</th><th>払った合計</th><th>全部で元が取れるまで</th><th>64 枚の山 1 つで</th></tr></thead>
+<tbody>
+<tr><td>0 (改良なし)</td><td>─</td><td>12 枚</td><td>5 分</td><td>─</td><td>0</td><td>─</td><td>5.3 時間</td></tr>
+<tr><td>1</td><td>20</td><td>10 枚</td><td>6 分</td><td>10 時間</td><td>20</td><td>10 時間</td><td>6.4 時間</td></tr>
+<tr><td>2</td><td>40</td><td>8 枚</td><td>7.5 分</td><td>20 時間</td><td>60</td><td>15 時間</td><td>8 時間</td></tr>
+<tr><td>3</td><td>60</td><td>6 枚</td><td>10 分</td><td>30 時間</td><td>120</td><td>20 時間</td><td>10.7 時間</td></tr>
+<tr><td>4</td><td>80</td><td>4 枚</td><td>15 分</td><td>40 時間</td><td>200</td><td>25 時間</td><td>16 時間</td></tr>
+<tr><td>5</td><td>100</td><td>2 枚</td><td>30 分</td><td>50 時間</td><td>300</td><td><strong>30 時間</strong></td><td><strong>32 時間</strong></td></tr>
+</tbody>
+</table>
+<ul>
   <li><strong>機能</strong>:</li>
 <ul>
   <li><strong>Sanctuary Protection</strong>: 有効範囲内(半径16ブロック)のプレイヤーに <code>Sanctuary Protection</code> 効果を付与し、以下の環境デバフを無効化します。</li>
@@ -2736,11 +2755,12 @@
   <li><strong>要件</strong>:</li>
 <ul>
   <li><strong>構造</strong>: なし。屋根も壁も不要で、どこにでも設置できます。</li>
-  <li><strong>燃料</strong>: <strong>かまど燃料なら何でも</strong>可 (石炭 1 個で約 10 分 / 石炭ブロック 1 個で約 1 時間 45 分)。燃料を手に持って<strong>右クリック</strong>で投入でき、<strong>ホッパーからの自動供給</strong>にも対応します。</li>
+  <li><strong>燃料</strong>: <strong>かまど燃料なら何でも</strong>可 (石炭 1 個で約 32 分 / 石炭ブロック 1 個で約 5 時間 20 分 / 溶岩バケツで約 6 時間 40 分。1 個で最長 10 時間)。燃料を手に持って<strong>右クリック</strong>で投入でき、<strong>ホッパーからの自動供給</strong>にも対応します。</li>
 </ul>
   <li><strong>機能</strong>:</li>
 <ul>
-  <li><strong>スポーン禁止</strong>: 半径 <strong>8 ブロック</strong> 以内に敵が自然スポーンしなくなります。</li>
+  <li><strong>スポーン禁止</strong>: 半径 <strong>12 ブロック</strong> 以内に敵が自然スポーンしなくなります (中心から各軸 ±12 の立方体)。</li>
+  <li>ホードの間に結界として数える半径は <strong>8</strong> のままです (<a href="#ward-integrity">結界強度</a>)。</li>
   <li>点灯中は明るさ 12 の光源になります。</li>
   <li>コンパレーターで燃料スロットの残量を読み取れます。</li>
 </ul>
@@ -11362,6 +11382,7 @@
 <tr><td>気圧計</td><td><strong>作業台</strong> (嵐の羽根・銅インゴット 3・板ガラス)</td><td>Tab キーを押している間、週間天気予報が出る (<a href="#weather-forecast">詳細</a>)</td></tr>
 </tbody>
 </table>
+<p><strong>例外: 迷宮の踏破の特典</strong> ─ 墓守の徽章・工廠の歯車章・炉獄の焼印・白殿の護り符・螺旋の王冠の 5 つは、深淵の門の迷宮を踏破 10 回で受け取れる限定品です (<a href="#dungeon-records">迷宮の踏破と特典</a>)。</p>
 <p><strong>どの次元にも 0 段階で買える品が 1 つ以上あります</strong> ─ 着いたばかりでも棚は空になりません。</p>
 <p><strong>枠は 3 つしかないので、露店の 11 品と例外の品から 3 つを選ぶことになります。</strong> 全部揃えるのではなく、 その日の遊び方に合わせて差し替える前提です。</p>
 <h4 id="効き方の細かいところ">効き方の細かいところ</h4>
@@ -12176,7 +12197,7 @@
 <tr><td>0% (崩壊)</td><td>0</td><td>×1.0</td><td>×1.0</td></tr>
 </tbody>
 </table>
-<p>投影機は聖域ランク R5 なら実効半径が最低 8 残ります。</p>
+<p>投影機は聖域ランク R5 なら実効半径が最低 8 残ります。 灯の結界の半径 (8) は、平時の湧き止めの半径 (12) より狭いままです。</p>
 <p>強度は<strong>聖域内にいる間、画面の隅にメーター</strong>で出ます。 複数の聖域に覆われている時は<strong>最も弱いもの</strong>を表示します (最も強いものを出すと「崩れかけている投影機があるのに 100% と表示される」ことになるため)。 既定 (<code>horde_ward_meter</code> = <code>auto</code>) では平時は聖域に入った直後の数秒だけ、ホード中は常に出ます (<code>always</code> / <code>off</code> も選べる)。</p>
 <p><strong>聖域ランク (R1〜R5)</strong>: ホードが終息した時、各参加者にいちばん近い投影機に撃退が 1 回記録され (強度 0% で崩れていた結界には付かない)、5 回ごとにランクが 1 上がります (最大 R5)。</p>
 <table>
@@ -12593,10 +12614,55 @@
 <ul>
   <li>目安: 2 回目はそのティアを遊ぶ頃の狩場の敵 110〜670 体分。 みんなで割り勘する前提の「高い」値段。コンフィグ <code>dungeon_regen_base_fee</code> / <code>dungeon_regen_step</code> で変えられる</li>
 </ul>
+<h3 id="dungeon-records">迷宮の踏破と特典</h3>
+<p>迷宮のボスを倒すと、<strong>門の次元ごと</strong>に記録が付きます (錆びた世界は 2 つの工廠のどちらでも同じ記録)。 <strong>K → 踏破の証 → 「迷宮」</strong>で数を見て、節目の特典を受け取ります。</p>
+<table>
+<thead><tr><th>数</th><th>数えられる人</th></tr></thead>
+<tbody>
+<tr><td><strong>撃破</strong></td><td>ボスが出てから倒れるまでの間に、<strong>一度でも戦闘の階 (ボスの間) にいた</strong>人。倒れた瞬間にいなくてもよい (ボス戦で倒れて外へ戻された人も数える)</td></tr>
+<tr><td><strong>踏破</strong></td><td>撃破のうち、<strong>その迷宮の階を全部 (墓所なら 1〜3 階) 自分の足で通っていた</strong>人。<strong>特典はこちらの数で決まります</strong></td></tr>
+</tbody>
+</table>
+<ul>
+  <li>階は「その階に来たか」で数えます (来た時に画面の下に「踏破の記録: 2 階 (2/3)」)。<strong>転移碑で飛ばした階は通ったことになりません</strong>。死んで入り直しても、同じ迷宮で通った階は覚えています</li>
+  <li>ボスが倒れた時、踏破なら「◆ 踏破の記録: … を踏破 (N 回目)」、撃破だけなら来た階の数がチャットに出ます</li>
+  <li>数えないもの: 門を通らずに作った迷宮 (OP の <code>/dungeon enter</code>・試験の迷宮)</li>
+  <li>過去の撃破は数えていません (この記録ができてから倒した分から)</li>
+</ul>
+<p><strong>特典</strong> (次元ごとに、踏破 1・5・10 回で 1 度ずつ。受け取る時は持ち物へ。いっぱいなら足元に落ちる):</p>
+<table>
+<thead><tr><th>次元 (迷宮)</th><th>踏破 1 回</th><th>踏破 5 回</th><th>踏破 10 回</th></tr></thead>
+<tbody>
+<tr><td>オーバーワールド (朽ちた地下墓所)</td><td><strong>ダンジョンロケーター</strong></td><td>コイン 5,000 枚</td><td>墓守の徽章</td></tr>
+<tr><td>錆びた世界 (2 つの工廠)</td><td>門番の合鍵</td><td>コイン 5,000 枚</td><td>工廠の歯車章</td></tr>
+<tr><td>ネザー (灼鉄の炉獄)</td><td>転移碑の欠片</td><td>コイン 5,000 枚</td><td>炉獄の焼印</td></tr>
+<tr><td>ジ・エンド (静律の白殿)</td><td>宝探しの振り子</td><td>コイン 5,000 枚</td><td>白殿の護り符</td></tr>
+<tr><td>リフト (虚無の螺旋)</td><td>帰り道の羽根</td><td>コイン 5,000 枚</td><td>螺旋の王冠</td></tr>
+</tbody>
+</table>
+<p>コインは圧縮コインにまとめて渡します。物はどれも<strong>ここでしか手に入らない限定品</strong>です (作れない・宝箱や店に出ない・溶岩で燃えない)。 <strong>無くした時はサーバーの管理者に相談してください</strong> (<code>/dungeon record unclaim</code> でもう一度受け取れるようにできます)。</p>
+<table>
+<thead><tr><th>品</th><th>種類</th><th>効き目</th></tr></thead>
+<tbody>
+<tr><td>ダンジョンロケーター</td><td>手に持つ</td><td><strong>手に持っている間、画面の右に深緑の方眼の地図</strong>が出る。真ん中の矢印が自分 (北が上)、紫の菱形が深淵の門 (塗りは建った門、枠だけはまだ建っていない場所 ─ 384 ブロックまで近づくと建つ)。地図の外の門は縁の三角がその向きを指し、下にいちばん近い門までのブロック数。約 3,000 ブロック先まで探す。右クリックでいちばん近い門の方角と距離を文字で</td></tr>
+<tr><td>墓守の徽章</td><td>装飾品</td><td>迷宮の中で、敵から受けるダメージ <strong>−15%</strong></td></tr>
+<tr><td>門番の合鍵</td><td>持ち物</td><td>持っていれば、眠った門を目覚めさせるコインが<strong>半分</strong> (<a href="#gate-rekindle">眠った門を生み直す</a>)</td></tr>
+<tr><td>工廠の歯車章</td><td>装飾品</td><td>迷宮の中で敵を倒すたびに体力が <strong>2</strong> 戻る</td></tr>
+<tr><td>転移碑の欠片</td><td>持ち物</td><td>持っていれば、<strong>迷宮のどこからでも</strong> (ボスの間からも) 触れた階へ飛べる。料金は転移碑と同じ。右クリックで行ける階をチャットに出す</td></tr>
+<tr><td>炉獄の焼印</td><td>装飾品</td><td><strong>ボスに与えるダメージ +15%</strong> (迷宮の外のボス・ウィザー・エンダードラゴンにも)</td></tr>
+<tr><td>宝探しの振り子</td><td>手に持つ</td><td>迷宮の中で手に持っている間、32 ブロック以内の<strong>中身の残った宝箱の上に光</strong>が立つ (持っている人にだけ見える)</td></tr>
+<tr><td>白殿の護り符</td><td>装飾品</td><td>迷宮の中で倒れる一撃を、<strong>迷宮 1 回につき 1 度</strong>、体力 1 で耐える (3 秒間ダメージを大きく減らし、少し回復する)。奈落と <code>/kill</code> は防げない</td></tr>
+<tr><td>帰り道の羽根</td><td>手に持つ</td><td>迷宮の中で右クリックすると、<strong>今いる階の転移碑のそば</strong>へ戻る (ボスの間からはいちばん下の迷宮の階へ)。使うと 1 分待つ</td></tr>
+<tr><td>螺旋の王冠</td><td>装飾品</td><td>迷宮の中で、敵に与えるダメージ <strong>+20%</strong></td></tr>
+</tbody>
+</table>
 <h3 id="op2">コマンド (OP2)</h3>
 <table>
 <thead><tr><th>コマンド</th><th>内容</th></tr></thead>
 <tbody>
+<tr><td><code>/dungeon record [プレイヤー]</code></td><td>迷宮の踏破の記録 (次元ごとの踏破・撃破と、受け取った特典)</td></tr>
+<tr><td>`/dungeon record unclaim &lt;プレイヤー&gt; &lt;次元&gt; &lt;1\</td><td>5\</td><td>10&gt;`</td><td>特典を受け取る前に戻す (<strong>限定品を無くした人</strong>が、画面からもう一度受け取れる)。次元は <code>overworld</code> / <code>rustlands</code> / <code>nether</code> / <code>end</code> / <code>rift</code></td></tr>
+<tr><td><code>/dungeon record set &lt;プレイヤー&gt; &lt;次元&gt; &lt;踏破&gt; [撃破]</code></td><td>踏破・撃破の数を決める</td></tr>
 <tr><td><code>/dungeon locate [件数]</code></td><td><strong>今いる次元の門を近い順に探す</strong> (座標・距離・方角)</td></tr>
 <tr><td><code>/dungeon spawngate</code></td><td>周囲の区画にある自然出現の門を今すぐ建てる</td></tr>
 <tr><td><code>/dungeon</code> (= <code>/dungeon info</code>) / <code>/dungeon list</code></td><td>今いるダンジョン / 全インスタンスの一覧</td></tr>
@@ -12980,6 +13046,8 @@
 <table>
 <thead><tr><th>コマンド</th><th>実行元</th><th>内容と効果</th></tr></thead>
 <tbody>
+<tr><td><code>/dungeon record selftest</code></td><td>どこでも</td><td>迷宮の踏破の記録 (撃破と踏破の数え方・受け取り・特典の表と効き目) と聖域投影機の燃費の改良 (値段・減り方・壊して置き直しても覚えているか) を確かめる。本物の記録は書き換えない</td></tr>
+<tr><td>`/dungeon record claim &lt;プレイヤー&gt; &lt;次元&gt; &lt;1\</td><td>5\</td><td>10&gt;`</td><td>どこでも</td><td>画面の「受け取る」と同じ道で特典を受け取らせる</td></tr>
 <tr><td><code>/sgfish selftest</code></td><td>どこでも</td><td>釣りの自己テスト ─ 釣れた物の仕分け・計算の決定性・サーバーのなぞり直しがクライアントの計算と一致するか (同じ JVM の中)・入れ食い VI の待ちの下限・本物の浮きで「1 ブロックの水たまりでは宝 0、開けた水では宝が出る」(空中に水場を作って消す)</td></tr>
 <tr><td><code>/sgfish balance [回数 10〜5000] [check]</code></td><td>どこでも</td><td>ダミーの釣り人 3 段 (子ども・ふつう・上手い) で、魚ごとに釣れる割合と時間を表示。<code>check</code> なら格の目安 (ふつうの腕で ありふれた 95% 以上 / 珍しい 70〜90% / 希少 40〜70%) から外れた魚を FAIL に</td></tr>
 <tr><td><code>/sgfish roll &lt;回数&gt; &lt;x y z&gt; [上書き]</code></td><td>どこでも</td><td>その水の様子で魚の表を振って数える。上書き: <code>water=river time=night rain thunder clear fullmoon depth=15 sandy jungle biome=&lt;id&gt; ion school</code></td></tr>
