@@ -1330,6 +1330,7 @@
         <li class="has-sub"><button type="button" class="nav-caret" aria-label="開閉" aria-expanded="false"></button><a href="#mini-dungeons">🔮 ミニダンジョンとエッセンス</a>
           <ul>
             <li><a href="#mini-dungeon-biomes">採る部屋のバイオーム</a></li>
+            <li><a href="#experience-extractor">⚗️ 経験値抽出器</a></li>
           </ul>
         </li>
       </ul>
@@ -2035,6 +2036,7 @@
 <tr><td><code>grave_recovery_blocks_per_coin</code></td><td>20</td><td>蘇生の距離税が 1 刻み上がる距離 (その刻みに次元の倍率を掛ける)</td></tr>
 <tr><td><code>grave_recovery_fee_scale</code></td><td>1.0</td><td>蘇生の料金全体に掛ける倍率</td></tr>
 <tr><td><code>autosave_interval_seconds</code></td><td>300</td><td>ワールドの自動保存の間隔 (秒、30〜3600)。バニラは 300 固定で server.properties にも項目が無い。長くすると遅いディスクでの一瞬の固まりは減るが、クラッシュ時に失う進行が増える</td></tr>
+<tr><td><code>experience_extractor_hp_per_bottle</code></td><td>20</td><td><a href="#experience-extractor">経験値抽出器</a>で、エッセンスの敵の体力 (Lv 込み) いくつでエンチャントの瓶 1 本になるか (5〜1000)。小さいほど 1 つから多く取れる</td></tr>
 <tr><td><code>tick_watchdog_enabled</code></td><td>false</td><td>サーバーの 1 tick が閾値を超えた時、サーバースレッドがどこで止まっていたかをログに出す (固まる原因を調べる間だけ有効にする。ログが増える)</td></tr>
 <tr><td><code>tick_watchdog_threshold_ms</code></td><td>150</td><td>上の tick 監視の閾値 (ms、1〜10000)</td></tr>
 <tr><td><code>fix_unexplained_phenomena</code></td><td>false</td><td>まれに報告される原因不明の物音・見間違いのような現象を抑制します。通常は変更不要</td></tr>
@@ -12711,7 +12713,7 @@
 </table>
 <hr>
 <h3 id="mini-dungeons">🔮 ミニダンジョンとエッセンス</h3>
-<p>敵を倒すと、<strong>20 体に 1 つ</strong>ほど<strong>エッセンス</strong>が落ちます。その敵の種類と <strong>Lv</strong> を持った玉で、色は敵の種類ごとに違います。 Lv は 5 刻みにまとめて持ちます (Lv 27 のゾンビなら「ゾンビのエッセンス (Lv.25)」)。深淵の門の迷宮の敵は迷宮の D.Lv です。ボス・巨獣・エンダードラゴン・ウィザーは落とさず、機械が倒しても落ちません。 たくさん貯めるなら <a href="#machine-qsu">量子ストレージ</a> にも入ります (敵と Lv ごとに 1 台)。持ち歩くなら <a href="#pouches">エッセンスポーチ</a>。</p>
+<p>敵を倒すと、<strong>20 体に 1 つ</strong>ほど<strong>エッセンス</strong>が落ちます。その敵の種類と <strong>Lv</strong> を持った玉で、色は敵の種類ごとに違います。 Lv は 5 刻みにまとめて持ちます (Lv 27 のゾンビなら「ゾンビのエッセンス (Lv.25)」)。深淵の門の迷宮の敵は迷宮の D.Lv です。ボス・巨獣・エンダードラゴン・ウィザーは落とさず、機械が倒しても落ちません。 たくさん貯めるなら <a href="#machine-qsu">量子ストレージ</a> にも入ります (敵と Lv ごとに 1 台)。持ち歩くなら <a href="#pouches">エッセンスポーチ</a>。余ったエッセンスは <a href="#experience-extractor">経験値抽出器</a> で経験値にできます。</p>
 <p><strong>小型ダンジョン生成器</strong> (作業台: 黒曜石 4・アメジストの欠片 4・エンダーアイ 1) にエッセンスを <strong>8 個</strong>入れて「起動」すると、迷宮の次元に<strong>一本道のミニダンジョン</strong>ができ、生成器の上に紫の渦が開きます。</p>
 <table>
 <thead><tr><th>決まり</th><th>中身</th></tr></thead>
@@ -12760,6 +12762,29 @@
   <li>部屋には見えない灯りがあり、苗木の 1 つ上が明るさ 9 以上 (苗木と作物が育つ)。雪原は雪が溶けないよう、雪のある所を 11 までに抑えています</li>
   <li>草の上には、そのバイオームの動物が湧くことがあります (強くならず、敵の数にも入りません)。敵が自然に湧くことはありません。 部屋と通路の外に出た敵は消えます</li>
   <li>崩れると、部屋のバイオームは元の虚空に戻ります</li>
+</ul>
+<h4 id="experience-extractor">⚗️ 経験値抽出器</h4>
+<p>持ちきれないエッセンスを<strong>経験値</strong>に変える装置です (作業台: 鉄インゴット 4・砥石 1・ガラス瓶 2・大釜 1・エッセンス 1 (どの敵の物でも))。 上の行 (9 枠) にエッセンス、武器の枠に<strong>武器</strong>、右の枠に<strong>ガラス瓶</strong>を入れると、武器の攻撃速度で 1 振りずつ、いちばん左のエッセンスを斬ります。 エッセンスの敵の体力を削りきるとそのエッセンスが消え、経験値が「瓶詰め待ち」に溜まります。待ちはガラス瓶 1 本で<strong>エンチャントの瓶</strong> 1 本になり、下の行 (9 枠) に入ります。</p>
+<table>
+<thead><tr><th>決まり</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td>エッセンスの体力</td><td>その敵の素の最大体力 × (1 + (Lv − 1) ÷ 10) ─ 外の距離の強さと同じ式。ゾンビ Lv.1 は 20、Lv.51 は 120</td></tr>
+<tr><td>取れる瓶</td><td>体力 <strong>20</strong> ごとにエンチャントの瓶 1 本 (最低 1 本)。ゾンビ Lv.1 は 1 本、Lv.51 は 6 本、Lv.101 は 11 本。1 本はふつうのエンチャントの瓶と同じく平均 7 の経験値</td></tr>
+<tr><td>1 振りの攻撃</td><td>武器の攻撃力 (手に持った時の値) + ダメージ増加 (Lv × 0.5 + 0.5)。余った攻撃は次のエッセンスに持ち越さない (1 振りで斬るのは 1 つまで)</td></tr>
+<tr><td>振る間隔</td><td>20 ÷ 攻撃速度 tick (0.2〜2 秒)。ダイヤの剣は 0.65 秒。斧は遅いが 1 振りが重い</td></tr>
+<tr><td>武器の減り</td><td>1 振りで耐久が 1 減る (耐久力で減りにくい。錆つきの減りも手に持って攻撃した時と同じ)。<strong>耐久が残り 1 になると止まる</strong> (武器は壊れない)。耐久の無い物と、攻撃力の無い物 (弓など) は置けない</td></tr>
+<tr><td>瓶詰め待ち</td><td>ガラス瓶があればすぐ詰める。待ちが <strong>64 本</strong>を超えると、次のエッセンスは斬り始めない (斬りかけは最後まで)。ガラス瓶が切れても武器を無駄に減らさない</td></tr>
+<tr><td>出口</td><td>9 本ごとに 1 段圧縮する (エンチャントの瓶 9 本 → 圧縮されたエンチャントの瓶 x1、x1 が 9 本 → x2 … x9)。圧縮された瓶は右クリックでその分の経験値が入る</td></tr>
+<tr><td>ホッパー</td><td>上の面からエッセンス、横の 4 面からガラス瓶を入れられ、下の面から出口の瓶を抜ける。武器はホッパーで出し入れできない</td></tr>
+<tr><td>斬りかけ</td><td>いちばん左のエッセンスに付く。そこを別のエッセンスに入れ替えると 0 から</td></tr>
+<tr><td>壊した時</td><td>中の物は落ちる。瓶詰め待ちは経験値オーブになって出る</td></tr>
+</tbody>
+</table>
+<ul>
+  <li>目安: ダイヤの剣 (攻撃 7・エンチャント無し) で、ゾンビ Lv.1 は 3 振り (約 2 秒) で 1 本、ゾンビ Lv.51 は 18 振り (約 12 秒) で 6 本。 瓶 1 本あたりの減りは「20 ÷ 攻撃力」なので、強い武器ほど速く、減りも少なくなります</li>
+  <li>ガラス瓶 1 本 = ガラス 1 個 = 砂 1 個。Lv.50 のエッセンス 30 個で砂が 180 個ほど要ります</li>
+  <li>錆蝕の群れに錆で固められている間は止まります (ほかの機械と同じ)</li>
+  <li>体力いくつで瓶 1 本かは設定 <code>experience_extractor_hp_per_bottle</code> で変えられます</li>
 </ul>
 </section>
 
@@ -13064,6 +13089,7 @@
 <tbody>
 <tr><td><code>/dungeon record selftest</code></td><td>どこでも</td><td>迷宮の踏破の記録 (撃破と踏破の数え方・受け取り・特典の表と効き目) と聖域投影機の燃費の改良 (値段・減り方・壊して置き直しても覚えているか) を確かめる。本物の記録は書き換えない</td></tr>
 <tr><td>`/dungeon record claim &lt;プレイヤー&gt; &lt;次元&gt; &lt;1\</td><td>5\</td><td>10&gt;`</td><td>どこでも</td><td>画面の「受け取る」と同じ道で特典を受け取らせる</td></tr>
+<tr><td><code>/minidungeon extractor</code></td><td>どこでも</td><td>経験値抽出器の自己テスト ─ 体力と瓶の数・武器の攻撃と間隔・出口の圧縮 (数え直して合うか)・世界の天井の近くに 1 台置いて回す (斬る・詰める・剣の減り・残り 1 で止まる・待ちが溜まると次を斬らない・面)。置いた物は片付ける</td></tr>
 <tr><td><code>/sgfish selftest</code></td><td>どこでも</td><td>釣りの自己テスト ─ 釣れた物の仕分け・計算の決定性・サーバーのなぞり直しがクライアントの計算と一致するか (同じ JVM の中)・入れ食い VI の待ちの下限・本物の浮きで「1 ブロックの水たまりでは宝 0、開けた水では宝が出る」(空中に水場を作って消す)</td></tr>
 <tr><td><code>/sgfish balance [回数 10〜5000] [check]</code></td><td>どこでも</td><td>ダミーの釣り人 3 段 (子ども・ふつう・上手い) で、魚ごとに釣れる割合と時間を表示。<code>check</code> なら格の目安 (ふつうの腕で ありふれた 95% 以上 / 珍しい 70〜90% / 希少 40〜70%) から外れた魚を FAIL に</td></tr>
 <tr><td><code>/sgfish roll &lt;回数&gt; &lt;x y z&gt; [上書き]</code></td><td>どこでも</td><td>その水の様子で魚の表を振って数える。上書き: <code>water=river time=night rain thunder clear fullmoon depth=15 sandy jungle biome=&lt;id&gt; ion school</code></td></tr>
