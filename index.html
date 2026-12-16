@@ -13374,6 +13374,13 @@
 <tr><td><code>/tablist selftest</code></td><td>OP</td><td>Tab の一覧の表示の自己テスト</td></tr>
 <tr><td><code>/sgstall selftest</code></td><td>OP</td><td>露店の自己テスト (売り買い・持ち主の守り・腐り方・持ち主の画面の値段の欄)</td></tr>
 <tr><td><code>/sgmine selftest</code></td><td>OP</td><td>採掘場の貸し出しの自己テスト</td></tr>
+<tr><td><code>/sgwatch add &lt;名前&gt; &lt;半径&gt;</code></td><td>本人</td><td><strong>エリアの監視</strong> を始める。今いる所を中心に、横 ±半径・縦 ±半径 (16 未満なら ±16) の箱で、生き物と落とし物に起きた事を 1 行ずつ残す。名前は英小文字・数字・<code>_</code>・<code>-</code>。<strong>置いた後に起きた事しか分からない</strong> (飼っている動物が消えた時は、置いてから動物を戻して待つ)</td></tr>
+<tr><td><code>/sgwatch add &lt;名前&gt; &lt;角1&gt; &lt;角2&gt;</code></td><td>どこでも</td><td>2 つの角の箱を見張る (横の一辺は 513 ブロックまで・全部で 32 か所まで)</td></tr>
+<tr><td><code>/sgwatch log &lt;名前&gt; [ページ]</code></td><td>どこでも</td><td>起きた事を新しい順に 10 行ずつ (行にカーソルを乗せると全文)。<strong>死亡</strong> (死因・相手・その場で落とした物)・<strong>死なずに消えた</strong> (デスポーンなど、何も落とさない消え方と、消した処理)・<strong>出た</strong> / 入った・現れた (自然スポーン・繁殖など)・<strong>行方不明</strong> (読み込まれていない間に消えた物も、戻った時にここに出る)・落ちた / 落とし物が消えた (拾った人・ホッパー・時間切れ・燃えた)・人の出入り・読み込み。行はワールドのフォルダの <code>statusgrowth_area_watch/&lt;名前&gt;.log</code> にも書かれ、死亡・死なずに消えた (敵のデスポーンを除く)・出た・行方不明はサーバーのログにも出る</td></tr>
+<tr><td><code>/sgwatch find &lt;名前&gt; &lt;文字&gt;</code></td><td>どこでも</td><td>その文字を含む行を新しい順に (例: <code>cow</code>・<code>死亡</code>・<code>行方不明</code>)</td></tr>
+<tr><td><code>/sgwatch summary &lt;名前&gt;</code></td><td>どこでも</td><td>置いてからの、終わり方ごと・種類ごとの数</td></tr>
+<tr><td><code>/sgwatch now &lt;名前&gt;</code></td><td>どこでも</td><td>いま範囲に居る生き物・最後に見た名簿・読み込まれているチャンクの数・ログのファイルの場所</td></tr>
+<tr><td><code>/sgwatch list</code> / <code>/sgwatch remove &lt;名前&gt;</code></td><td>どこでも</td><td>監視の一覧 / 監視を止める (ログのファイルは残る)</td></tr>
 </tbody>
 </table>
 <p>自己診断 (<code>selftest</code> / <code>gatetest</code>) は作業用の偽プレイヤーで実際に操作し、<strong>最後の行が <code>ALL PASS</code> なら正常</strong>です。</p>
