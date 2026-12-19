@@ -1304,6 +1304,7 @@
         <li class="has-sub"><button type="button" class="nav-caret" aria-label="開閉" aria-expanded="false"></button><a href="#迷宮の中">迷宮の中</a>
           <ul>
             <li><a href="#dungeon-halls">白殿と螺旋の大部屋</a></li>
+            <li><a href="#star-observatory">星図の天文台</a></li>
             <li><a href="#mirror-effigy">白殿のボス: 鏡盾の聖像</a></li>
             <li><a href="#rift-weaver">螺旋のボス: 裂け目の織り手</a></li>
             <li><a href="#waystone-and-delivery">転移碑と配送箱</a></li>
@@ -12627,13 +12628,25 @@
 <tr><td>錆びた工場</td><td>○</td><td>○</td><td>錆びた鉄板とリベット板、弁柄塗りの詰所、緑青の配電室。油のドラム缶・折れた蒸気管</td><td>錆びた世界の機械 (体力 3 倍・攻撃 1.6 倍の上乗せは錆蝕の工廠と同じ)</td></tr>
 <tr><td>錆びていない工場</td><td>○</td><td>○</td><td>不錆鋼と光る銅の機関室・管制室。銅の電球・不錆鋼の管</td><td>錆びる前の機械</td></tr>
 <tr><td>研究所</td><td>○</td><td>○</td><td>白い研究棟 (青緑のタイル)・深層岩のタイルの資料室・黄色の縞の試射場。実験台・醸造台・的・本棚・標本のガラスの箱</td><td>錆びる前の機械 (地下研究所の警備)</td></tr>
+<tr><td><a href="#star-observatory">星図の天文台</a></td><td>◎</td><td>○</td><td>紺の煉瓦と真鍮の帯の柱。<strong>床と天井は星座を線で結んだ星図の床石</strong> (星がまたたく)。部屋の真ん中で<strong>天球儀の真鍮の輪がゆっくり回り</strong>、星屑が降る。壊れた望遠鏡・星屑の砂の山・星図の棚</td><td>星読みの測量士・Axiom Sentinel・Lattice Drone ほか、白殿の機械</td></tr>
 </tbody>
 </table>
 <p>◎ = よく出る、○ = 出る。</p>
 <ul>
   <li>天井が高いので、床にも灯りが埋めてあります</li>
   <li>ボスの間は最下階から 32 ブロック降りた <strong>64×64・高さ 28</strong> の広間です (柱の腰に灯り)</li>
+  <li>このバージョンより前にできた大部屋の迷宮には、星図の天文台の区域は出ません</li>
 </ul>
+<h4 id="star-observatory">星図の天文台</h4>
+<p>白殿によく、螺旋にときどき出る区域です。天文台の建材・飾りは迷宮の中にしか無く、壊しても何も落としません。</p>
+<table class="recipe">
+<tbody>
+<tr><td><strong>天球儀</strong></td><td>部屋の真ん中の真鍮の台。上で 3 つの輪が回っている。<strong>右クリックで調べると、1 回だけ星屑が 2 個こぼれる</strong> (誰かが調べた後は何も出ない)</td></tr>
+<tr><td><strong>星読みの測量士</strong></td><td>宙に浮かぶ真鍮の天体観測儀。あなたの足元に<strong>星座の印 (赤い輪 半径 1.6)</strong> を描き、2 秒後に小さな星を落とす ─ 輪から出れば当たらない。近づくと後ろへ下がる。周りを<strong>軌道の衛星球</strong> 3 つが回っていて、矢や弾を受け止める (殴れば壊れる。測量士を倒すと落ちて消える)</td></tr>
+<tr><td><strong>星屑</strong></td><td>天文台の部屋に<strong>初めから 1 体ずつ置かれている</strong>測量士を倒すと 1〜2 個 (スポナーから出た測量士は落としません)。天球儀からも</td></tr>
+<tr><td><strong>星図のコンパス</strong></td><td>作業台で 星屑 4 個 + コンパス (コンパスを真ん中に、星屑を上下左右に)。<strong>迷宮の中で持つと、その階のまだ中身が残っている宝箱か、まだ開けていない封印の金庫のいちばん近い物を指す</strong>。迷宮の外では針が回る</td></tr>
+</tbody>
+</table>
 <p><strong>封印の金庫</strong>: 白殿と螺旋の<strong>宝物庫の 1 つ</strong>の真ん中に、<strong>封印の金庫</strong>が置かれていることがあります (1 階に 0〜1 個。4 階に 3 階ほど)。 金庫を右クリックすると、その金庫の<strong>封印</strong>が出ます。封印を解くと金庫が金に光り、<strong>1 人 1 回</strong>開けられます。</p>
 <table>
 <thead><tr><th>封印</th><th>解き方</th></tr></thead>
