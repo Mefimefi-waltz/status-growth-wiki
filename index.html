@@ -1304,6 +1304,7 @@
         <li class="has-sub"><button type="button" class="nav-caret" aria-label="開閉" aria-expanded="false"></button><a href="#迷宮の中">迷宮の中</a>
           <ul>
             <li><a href="#dungeon-halls">白殿と螺旋の大部屋</a></li>
+            <li><a href="#inverted-library">逆さの書庫</a></li>
             <li><a href="#star-observatory">星図の天文台</a></li>
             <li><a href="#mirror-effigy">白殿のボス: 鏡盾の聖像</a></li>
             <li><a href="#rift-weaver">螺旋のボス: 裂け目の織り手</a></li>
@@ -12628,6 +12629,7 @@
 <tr><td>錆びた工場</td><td>○</td><td>○</td><td>錆びた鉄板とリベット板、弁柄塗りの詰所、緑青の配電室。油のドラム缶・折れた蒸気管</td><td>錆びた世界の機械 (体力 3 倍・攻撃 1.6 倍の上乗せは錆蝕の工廠と同じ)</td></tr>
 <tr><td>錆びていない工場</td><td>○</td><td>○</td><td>不錆鋼と光る銅の機関室・管制室。銅の電球・不錆鋼の管</td><td>錆びる前の機械</td></tr>
 <tr><td>研究所</td><td>○</td><td>○</td><td>白い研究棟 (青緑のタイル)・深層岩のタイルの資料室・黄色の縞の試射場。実験台・醸造台・的・本棚・標本のガラスの箱</td><td>錆びる前の機械 (地下研究所の警備)</td></tr>
+<tr><td><a href="#inverted-library">逆さの書庫</a></td><td>○</td><td>◎</td><td>重さの向きが逆になった図書館。墨石の煉瓦と<strong>本が逆さに吊られた本棚</strong>の壁、羊皮紙のタイルの床。本棚と灯りが天井から生え、床からは灯りが上へ伸びる。<strong>墨の滝が下から上へ流れ</strong>、本が宙に浮いている。床の<strong>頁の吹き出し口</strong>から中二階へ上昇気流</td><td>頁の群れ・ヌルシェイドほか、螺旋の影。本棚の前に<strong>墨の亡霊</strong>が潜む</td></tr>
 <tr><td><a href="#star-observatory">星図の天文台</a></td><td>◎</td><td>○</td><td>紺の煉瓦と真鍮の帯の柱。<strong>床と天井は星座を線で結んだ星図の床石</strong> (星がまたたく)。部屋の真ん中で<strong>天球儀の真鍮の輪がゆっくり回り</strong>、星屑が降る。壊れた望遠鏡・星屑の砂の山・星図の棚</td><td>星読みの測量士・Axiom Sentinel・Lattice Drone ほか、白殿の機械</td></tr>
 </tbody>
 </table>
@@ -12635,8 +12637,20 @@
 <ul>
   <li>天井が高いので、床にも灯りが埋めてあります</li>
   <li>ボスの間は最下階から 32 ブロック降りた <strong>64×64・高さ 28</strong> の広間です (柱の腰に灯り)</li>
-  <li>このバージョンより前にできた大部屋の迷宮には、星図の天文台の区域は出ません</li>
+  <li>このバージョンより前にできた大部屋の迷宮には、星図の天文台・逆さの書庫の区域は出ません (星図の天文台より前の迷宮には両方とも、逆さの書庫より前の迷宮には書庫が出ません)</li>
+  <li>白殿と螺旋の<strong>祭壇の間</strong>には<strong>写本の書見台</strong>が 1 つあります (<a href="#inverted-library">逆さの書庫</a>)</li>
 </ul>
+<h4 id="inverted-library">逆さの書庫</h4>
+<p>螺旋によく、白殿にときどき出る区域です。書庫の建材・飾りは迷宮の中にしか無く、壊しても何も落としません。</p>
+<table class="recipe">
+<tbody>
+<tr><td><strong>頁の上昇気流</strong></td><td>床の格子 (頁の吹き出し口) から、中二階の縁へ上昇気流が吹き上がる。<strong>乗ると中二階の高さまで運ばれ、縁へ押し出される</strong> (1 部屋に 2 本)。坂もそのまま使える (気流は近道)</td></tr>
+<tr><td><strong>写本の棚</strong></td><td>背表紙が紫に光る逆さの本棚 (1 部屋に 1 つ、壁の床から 2 段目)。<strong>右クリックで調べると、1 回だけ虚の写本の頁が 1 枚出る</strong></td></tr>
+<tr><td><strong>墨の亡霊</strong></td><td>本棚の前に<strong>姿を消して潜んでいて</strong>、そばを通ると 1 回だけ墨を撒いて飛び出す (1 部屋に 1〜2 体。潜んでいる間は傷つかない)。殴られると <strong>2 秒の盲目</strong>。倒すと虚の写本の頁 1 枚</td></tr>
+<tr><td><strong>頁の群れ</strong></td><td>紙の頁が集まった弱く速い群れ。ジグザグに飛んで寄ってくる。<strong>火に弱い</strong> (燃えている・火の付いた矢・火属性の武器の攻撃は 3 倍)。頁は落とさない</td></tr>
+<tr><td><strong>虚の写本の頁</strong></td><td>祭壇の間の<strong>写本の書見台</strong>に頁を持って右クリックすると 1 枚ずつ納まり、<strong>8 枚でエンチャントの本が 1 冊</strong>出る (宝物庫の本と同じく、エンチャント 1 種・自然に出る最高のレベル。呪いと修繕は出ない)。納めた数は書見台に残る (誰が納めても同じ書見台に貯まる)</td></tr>
+</tbody>
+</table>
 <h4 id="star-observatory">星図の天文台</h4>
 <p>白殿によく、螺旋にときどき出る区域です。天文台の建材・飾りは迷宮の中にしか無く、壊しても何も落としません。</p>
 <table class="recipe">
